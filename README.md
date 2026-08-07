@@ -85,21 +85,7 @@
 
 #### 설치 화면 (56초, 소리 없음)
 
-<!-- ┌──────────────────────────────────────────────────────────────┐
-     │ 재생·정지가 되는 재생기로 바꾸려면                            │
-     │                                                              │
-     │ 1. github.com 에서 이 README.md 를 열고 연필(편집) 아이콘     │
-     │ 2. 바로 아래 GIF 줄을 지운다                                  │
-     │ 3. 그 자리에 docs/media/skill-install.mp4 를 끌어다 놓는다    │
-     │ 4. github.com/user-attachments/... 주소로 자동 변환됨          │
-     │ 5. Commit changes                                            │
-     │                                                              │
-     │ ※ <video> 태그는 GitHub 이 지웁니다. 저장소 경로로는 안 됩니다.│
-     └──────────────────────────────────────────────────────────────┘ -->
-
 ![Skill 설치 과정](docs/media/skill-install.gif)
-
-📥 [영상 파일 내려받기](https://github.com/kain9012-bit/jbe-press-release-assistant/raw/main/docs/media/skill-install.mp4) (mp4, 1.1MB — 받아서 재생하면 정지·되감기가 됩니다)
 
 > 잘 안 되면 `설정 > 기능` 에서 **코드 실행 및 파일 생성**이 켜져 있는지 확인하십시오.
 > 꺼져 있으면 스킬 메뉴가 보이지 않습니다.

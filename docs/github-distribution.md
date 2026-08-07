@@ -206,51 +206,49 @@ python build_skill.py
 
 앱 메뉴 이름이나 위치가 바뀌면 `docs/media/` 의 설치 영상도 다시 찍어야 합니다.
 
-**찍기 전에 화면을 정리하십시오.** 화면녹화에는 생각보다 많은 것이 찍힙니다.
+#### 찍기 전에 화면을 정리하십시오
 
-| 찍히는 것 | 처리 |
+화면녹화에는 생각보다 많은 것이 찍힙니다. **나중에 가리는 것보다 처음부터 안 찍는 편이 낫습니다.**
+흐리게 처리하면 읽기가 불편해져 안내 영상으로서의 값어치가 떨어집니다.
+
+| 찍히는 것 | 어떻게 |
 |---|---|
-| 왼쪽 대화 목록 (업무 프로젝트명이 그대로 보임) | 사이드바를 접거나, 아래 명령으로 가리기 |
-| 파일 탐색기의 내려받기 폴더 목록 | 빈 폴더에 ZIP 만 두고 찍기 |
-| 계정명·이메일 | 화면 왼쪽 아래 |
-| 작업표시줄의 다른 프로그램 | 전체화면으로 찍기 |
+| 왼쪽 대화 목록 (업무 프로젝트명이 그대로 보임) | 녹화 전 사이드바를 접습니다 |
+| 파일 탐색기의 내려받기 폴더 목록 | 빈 폴더를 하나 만들어 ZIP 만 두고 찍습니다 |
+| 계정명 (화면 왼쪽 아래) | 사이드바를 접으면 함께 가려집니다 |
+| 작업표시줄의 다른 프로그램 | 앱을 전체화면으로 두고 찍습니다 |
 
-원본을 그대로 두고 가리는 방법입니다. (ffmpeg 필요, 무료)
+#### 만드는 명령
 
-```
-ffmpeg -i 원본.mp4 \
-  -filter_complex "[0:v]split=3[a][b][c]; \
-    [b]crop=292:1198:0:0,gblur=sigma=12[sb]; \
-    [c]crop=1918:46:0:1152,gblur=sigma=12[bb]; \
-    [a][sb]overlay=0:0[t]; [t][bb]overlay=0:1152,fps=20,scale=1600:-2[v]" \
-  -map "[v]" -c:v libx264 -crf 20 -preset veryslow -tune stillimage \
-  -pix_fmt yuv420p -an -movflags +faststart docs/media/skill-install.mp4
-```
-
-`crop=너비:높이:x:y` 의 숫자는 원본 해상도에 맞춰 바꾸십시오.
-GIF 로 바꾸는 것은 두 단계입니다.
+원본은 화면녹화 그대로(예: 1918×1198, 30fps)를 씁니다.
 
 ```
-ffmpeg -i docs/media/skill-install.mp4 -vf "fps=8,scale=900:-1,palettegen" -y pal.png
-ffmpeg -i docs/media/skill-install.mp4 -i pal.png \
-  -lavfi "fps=8,scale=900:-1[x];[x][1:v]paletteuse" -y docs/media/skill-install.gif
+ffmpeg -i 원본.mp4 -vf "fps=10,scale=900:-1:flags=lanczos,palettegen=max_colors=192:stats_mode=diff" -y pal.png
+ffmpeg -i 원본.mp4 -i pal.png \
+  -lavfi "fps=10,scale=900:-1:flags=lanczos[x];[x][1:v]paletteuse=dither=bayer:bayer_scale=3:diff_mode=rectangle" \
+  -y docs/media/skill-install.gif
 ```
+
+`palettegen` / `paletteuse` 두 단계를 거쳐야 색이 뭉개지지 않습니다.
+`scale=900` 은 GitHub README 본문 너비에 맞춘 값입니다. 이보다 키우면 용량만 늘고 화면에서는 똑같이 보입니다.
 
 **원본 mp4 를 저장소에 커밋하지 마십시오.** `.gitignore` 가 루트의 `*.mp4` 를 거릅니다.
 
-#### 왜 GIF 를 쓰는가
+#### 왜 mp4 가 아니라 GIF 인가 — 확인한 사실
 
-GitHub 은 README 에서 **`<video>` 태그를 제거합니다.** 저장소에 mp4 를 넣고
-경로로 참조해도 재생되지 않습니다. README 안에서 움직이는 화면을 보여 주는
-방법은 **GIF 뿐**입니다.
+| 시도 | 결과 |
+|---|---|
+| README 에 `<video src="...">` | **태그째 삭제됨.** GitHub 렌더링 API 로 확인 |
+| README 에 `<video><source ...></video>` | 마찬가지로 삭제됨 |
+| 저장소의 mp4 파일 화면 열기 | 재생기 없이 `View raw` 링크만 표시 |
+| GIF | **재생됨** |
 
-재생·정지가 되는 진짜 재생기를 넣으려면 GitHub 웹에서 파일을 **끌어다 놓아**
-GitHub 이 호스팅하게 해야 합니다. 무료 요금제는 **10MB** 까지입니다.
+README 안에서 움직이는 화면을 보여 주는 방법은 **GIF 뿐**입니다.
 
-1. github.com 에서 `README.md` → 연필(편집) 아이콘
-2. 영상을 넣을 자리에 `docs/media/skill-install.mp4` 를 **끌어다 놓기**
-3. `https://github.com/user-attachments/assets/...` 주소로 자동 변환됨
-4. `Commit changes`
+재생·정지가 되는 재생기가 꼭 필요하면, GitHub 웹 편집기에 mp4 를 **끌어다 놓아**
+GitHub 이 직접 호스팅하게 하는 방법이 있습니다
+(`github.com/user-attachments/...` 주소로 자동 변환, 무료 요금제 10MB 한도).
+다만 그 주소는 저장소 파일이 아니어서 `git clone` 으로 따라오지 않습니다.
 
 ### 서식이 바뀌었을 때
 
