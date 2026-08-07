@@ -7,6 +7,16 @@ Custom GPT 링크만 열면 됩니다 → [chatgpt-usage.md](chatgpt-usage.md)
 
 ---
 
+## 0. Skill 만 쓸 거라면 — 파일 하나로 끝
+
+📥 **[jbe-press-release.skill 내려받기](https://github.com/kain9012-bit/jbe-press-release-assistant/raw/main/jbe-press-release.skill)**
+
+받은 파일을 열면 Skill 이 설치됩니다. **아래 1~2번은 건너뛰어도 됩니다.**
+
+검수 스크립트를 직접 돌리거나 기준을 갱신하려는 경우에만 저장소를 통째로 받으십시오.
+
+---
+
 ## 1. 저장소 내려받기
 
 ### 방법 A — 압축파일 (권장, 가장 쉬움)

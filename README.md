@@ -62,12 +62,19 @@
 | | 일반 사용자 | 고급 사용자 |
 |---|---|---|
 | **도구** | Custom GPT | Agent Skill |
-| **준비** | 없음 (링크만) | GitHub 내려받기 + 설치 |
+| **준비** | 없음 (링크만) | `.skill` 파일 하나 받아 열기 |
 | **결과물** | 양식에 붙여넣을 완성 텍스트 | **완성된 `.hwpx` 파일** |
 | **`○` 부호·요일** | GPT 가 붙여서 출력 | 스크립트가 자동 처리 |
 | **기계 검수** | 없음 | 있음 (`validate_press_release.py`) |
 | **한글파일 읽기** | 어려움 | 됨 (`.hwp` / `.hwpx`) |
 | **안내 문서** | [chatgpt-usage.md](docs/chatgpt-usage.md) | [claude-usage.md](docs/claude-usage.md) |
+
+### Skill 설치 — 파일 하나면 됩니다
+
+📥 **[jbe-press-release.skill 내려받기](https://github.com/kain9012-bit/jbe-press-release-assistant/raw/main/jbe-press-release.skill)**
+
+받은 파일을 열면 Skill 이 설치됩니다. 압축을 풀거나 폴더를 옮길 필요가 없습니다.
+자세한 사용법은 **[docs/claude-usage.md](docs/claude-usage.md)** 를 보십시오.
 
 Skill 을 지원하지 않는 AI 를 쓴다면
 **[prompts/universal-prompt.txt](prompts/universal-prompt.txt)** 를 복사해 붙여 넣으십시오.
@@ -102,6 +109,7 @@ Skill 을 지원하지 않는 AI 를 쓴다면
 
 ```
 jbe-press-release-assistant/
+├─ jbe-press-release.skill    ★ Skill 설치 파일 (받아서 열면 설치)
 ├─ SKILL.md                   Skill 진입점 (작성 절차와 규칙)
 │
 ├─ references/                세부 기준 — Skill 이 필요할 때만 읽음
@@ -135,6 +143,7 @@ jbe-press-release-assistant/
 │  ├─ collect_corpus.py          게시판 수집 (기준 갱신용)
 │  ├─ collect_hwp.py             첨부 한글파일 수집 (기준 갱신용)
 │  ├─ analyze_corpus.py          분량 통계 산출 (기준 갱신용)
+│  ├─ build_skill.py             .skill 설치 파일 다시 만들기
 │  └─ README.md                  초보자용 실행 안내
 │
 ├─ data/                      분석 근거 (기준을 검증할 수 있게 공개)

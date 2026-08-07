@@ -4,7 +4,7 @@
 
 | | Custom GPT | Skill |
 |---|---|---|
-| 준비 | 없음 | 저장소 내려받기 + 설치 |
+| 준비 | 없음 | `.skill` 파일 하나 받아 열기 |
 | 결과물 | 붙여넣을 텍스트 | **완성된 `.hwpx` 파일** |
 | `○` 부호·요일 | GPT 가 붙여서 출력 | 스크립트가 자동 처리 |
 | 기계 검수 | 없음 | 있음 |
@@ -14,13 +14,19 @@
 
 ## 1. 설치
 
-### 1) 저장소 내려받기
+### 가장 쉬운 방법 — `.skill` 파일
 
-[installation.md](installation.md) 참조. 압축을 풀어 `C:\work\` 등에 둡니다.
+📥 **[jbe-press-release.skill 내려받기](https://github.com/kain9012-bit/jbe-press-release-assistant/raw/main/jbe-press-release.skill)**
 
-### 2) Skill 등록
+받은 파일을 열면 설치됩니다. 압축을 풀 필요가 없습니다.
 
-Skill 은 **폴더 통째로** 씁니다. `SKILL.md` 가 있는 폴더를 등록하십시오.
+> 검수 스크립트(`validate_press_release.py`)를 명령줄에서 직접 돌리려면
+> 저장소도 함께 받아 두십시오. Skill 안에도 들어 있지만 경로를 찾기 번거롭습니다.
+
+### 직접 폴더로 설치하려면
+
+[installation.md](installation.md) 대로 저장소를 받아 압축을 풀고,
+`SKILL.md` 가 있는 폴더를 등록하십시오.
 
 - **Claude 데스크톱** — 설정에서 Skill 폴더를 추가합니다.
 - **Claude Code** — 프로젝트의 `.claude/skills/` 아래에 폴더를 둡니다.

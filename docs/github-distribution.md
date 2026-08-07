@@ -189,6 +189,16 @@ python collect_hwp.py --from 2025-01-01 --out ../data/hwp-corpus.csv
 | `prompts/*` | 지침에 박아 넣은 수치 |
 | `CHANGELOG.md` | 갱신 내역 |
 
+### ⚠ 기준을 고쳤으면 `.skill` 파일도 다시 만드십시오
+
+```
+cd scripts
+python build_skill.py
+```
+
+`jbe-press-release.skill` 은 저장소 문서를 **복사해 담은 것**이라 자동으로 갱신되지 않습니다.
+다시 만들지 않으면 저장소와 Skill 의 기준이 어긋납니다.
+
 **수치를 고칠 때는 반드시 재분석 결과를 근거로 하십시오.**
 [CONTRIBUTING.md](../CONTRIBUTING.md) 의 "기준을 고칠 때의 원칙" 참조.
 

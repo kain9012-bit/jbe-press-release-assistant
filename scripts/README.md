@@ -11,6 +11,7 @@
 | `collect_hwp.py` | 첨부 HWP에서 **부제·배포일·보도시점**을 모을 때 | ✅ 준비 완료 |
 | `make_hwpx.py` | 작성한 보도자료를 **공식 양식(.hwpx) 파일로** 만들 때 | ✅ 준비 완료 |
 | `validate_press_release.py` | 작성한 보도자료를 검수할 때 (평소 업무용) | ✅ 준비 완료 |
+| `build_skill.py` | 기준을 고친 뒤 **Skill 설치 파일(.skill)을 다시 만들 때** | ✅ 준비 완료 |
 
 ---
 
