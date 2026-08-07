@@ -21,7 +21,7 @@ Release 페이지의 `jbe-press-release-assistant-v1.0.0.zip` 을 받아도 됩�
 ### 방법 B — Git (익숙한 분만)
 
 ```
-git clone https://github.com/{계정}/jbe-press-release-assistant.git
+git clone https://github.com/kain9012-bit/jbe-press-release-assistant.git
 ```
 
 ---
