@@ -147,7 +147,7 @@ jbe-press-release-assistant/
    ├─ chatgpt-usage.md            Custom GPT 사용법 (사용자용)
    ├─ custom-gpt-setup.md         Custom GPT 만들기 (관리자용)
    ├─ github-distribution.md      배포·갱신
-   └─ data-hub-post.md            데이터 도구실 게시글
+   └─ data-hub-post.html          데이터 도구실 게시글 (HTML)
 ```
 
 ---
