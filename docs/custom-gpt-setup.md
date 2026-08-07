@@ -225,11 +225,13 @@ Web Browsing 을 끄는 것이 특히 중요합니다.
 ## 10. 배포
 
 1. GPT 편집 화면 우측 상단 **`만들기`** → **`링크가 있는 모든 사용자`**
+
+   현재 배포 링크: <https://chatgpt.com/g/g-6a75b74c3fe88191a9f242ef99b0f522-jeonbuggyoyugceong-bodojaryo-doumi>
 2. **`링크 복사`**
-3. 아래 두 곳의 `(배포 후 링크 입력)` 을 실제 링크로 바꿉니다.
+3. 링크를 아래 세 곳에 반영합니다. **(v1.0.0 기준 반영 완료)**
    - `README.md`
    - `docs/chatgpt-usage.md`
-   - `docs/data-hub-post.md`
+   - `docs/data-hub-post.html`
 
 ---
 

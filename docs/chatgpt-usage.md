@@ -2,7 +2,7 @@
 
 **설치할 것이 없습니다. 링크를 열고 자료를 붙여 넣으면 됩니다.**
 
-> 🔗 **[전북교육청 보도자료 도우미 GPT 열기]** — *(배포 후 링크 입력)*
+> 🔗 **[전북교육청 보도자료 도우미 GPT 열기](https://chatgpt.com/g/g-6a75b74c3fe88191a9f242ef99b0f522-jeonbuggyoyugceong-bodojaryo-doumi)**
 
 ChatGPT 계정이 필요합니다. 무료 계정으로도 쓸 수 있습니다.
 
