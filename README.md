@@ -62,19 +62,22 @@
 | | 일반 사용자 | 고급 사용자 |
 |---|---|---|
 | **도구** | Custom GPT | Agent Skill |
-| **준비** | 없음 (링크만) | `.skill` 파일 하나 받아 열기 |
+| **준비** | 없음 (링크만) | ZIP 받아 업로드 (코드 실행 필요) |
 | **결과물** | 양식에 붙여넣을 완성 텍스트 | **완성된 `.hwpx` 파일** |
 | **`○` 부호·요일** | GPT 가 붙여서 출력 | 스크립트가 자동 처리 |
 | **기계 검수** | 없음 | 있음 (`validate_press_release.py`) |
 | **한글파일 읽기** | 어려움 | 됨 (`.hwp` / `.hwpx`) |
 | **안내 문서** | [chatgpt-usage.md](docs/chatgpt-usage.md) | [claude-usage.md](docs/claude-usage.md) |
 
-### Skill 설치 — 파일 하나면 됩니다
+### Skill 설치
 
-📥 **[jbe-press-release.skill 내려받기](https://github.com/kain9012-bit/jbe-press-release-assistant/raw/main/jbe-press-release.skill)**
+📥 **[jbe-press-release.zip 내려받기](https://github.com/kain9012-bit/jbe-press-release-assistant/raw/main/jbe-press-release.zip)**
 
-받은 파일을 열면 Skill 이 설치됩니다. 압축을 풀거나 폴더를 옮길 필요가 없습니다.
-자세한 사용법은 **[docs/claude-usage.md](docs/claude-usage.md)** 를 보십시오.
+받은 ZIP 을 **Customize > Skills → `+` → `+ Create skill` → `Upload a skill`** 로 올립니다.
+압축을 풀 필요는 없습니다. 코드 실행이 켜져 있어야 합니다.
+
+자세한 절차는 **[docs/installation.md](docs/installation.md)**,
+사용법은 **[docs/claude-usage.md](docs/claude-usage.md)** 를 보십시오.
 
 Skill 을 지원하지 않는 AI 를 쓴다면
 **[prompts/universal-prompt.txt](prompts/universal-prompt.txt)** 를 복사해 붙여 넣으십시오.
@@ -109,7 +112,7 @@ Skill 을 지원하지 않는 AI 를 쓴다면
 
 ```
 jbe-press-release-assistant/
-├─ jbe-press-release.skill    ★ Skill 설치 파일 (받아서 열면 설치)
+├─ jbe-press-release.zip      ★ Skill 설치 파일 (Claude 에 업로드)
 ├─ SKILL.md                   Skill 진입점 (작성 절차와 규칙)
 │
 ├─ references/                세부 기준 — Skill 이 필요할 때만 읽음

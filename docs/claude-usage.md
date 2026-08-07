@@ -4,7 +4,7 @@
 
 | | Custom GPT | Skill |
 |---|---|---|
-| 준비 | 없음 | `.skill` 파일 하나 받아 열기 |
+| 준비 | 없음 | ZIP 받아 업로드 (코드 실행 필요) |
 | 결과물 | 붙여넣을 텍스트 | **완성된 `.hwpx` 파일** |
 | `○` 부호·요일 | GPT 가 붙여서 출력 | 스크립트가 자동 처리 |
 | 기계 검수 | 없음 | 있음 |
@@ -14,11 +14,26 @@
 
 ## 1. 설치
 
-### 가장 쉬운 방법 — `.skill` 파일
+### 설치 방법
 
-📥 **[jbe-press-release.skill 내려받기](https://github.com/kain9012-bit/jbe-press-release-assistant/raw/main/jbe-press-release.skill)**
+1. **먼저 코드 실행을 켭니다.** Skill 은 코드 실행이 켜져 있어야 동작합니다.
+   `설정 > 기능(Capabilities)` → **코드 실행 및 파일 생성** 켜기
+   (Team·Enterprise 요금제는 조직 관리자가 `조직 설정 > Skills` 에서 켜야 합니다)
 
-받은 파일을 열면 설치됩니다. 압축을 풀 필요가 없습니다.
+2. 아래 파일을 내려받습니다.
+
+   📥 **[jbe-press-release.zip 내려받기](https://github.com/kain9012-bit/jbe-press-release-assistant/raw/main/jbe-press-release.zip)**
+
+3. **Customize > Skills** 로 갑니다.
+
+4. **`+`** → **`+ Create skill`** → **`Upload a skill`**
+
+5. 내려받은 **`jbe-press-release.zip`** 을 그대로 올립니다. 압축을 풀지 마십시오.
+
+6. 목록에 `jbe-press-release` 가 생기면 **토글을 켭니다.**
+
+> 잘 안 되면 `설정 > 기능` 에서 코드 실행이 켜져 있는지 먼저 확인하십시오.
+> 이 항목이 꺼져 있으면 Skills 메뉴 자체가 보이지 않거나 회색으로 표시됩니다.
 
 > 검수 스크립트(`validate_press_release.py`)를 명령줄에서 직접 돌리려면
 > 저장소도 함께 받아 두십시오. Skill 안에도 들어 있지만 경로를 찾기 번거롭습니다.

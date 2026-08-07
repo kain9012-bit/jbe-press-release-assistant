@@ -196,7 +196,7 @@ cd scripts
 python build_skill.py
 ```
 
-`jbe-press-release.skill` 은 저장소 문서를 **복사해 담은 것**이라 자동으로 갱신되지 않습니다.
+`jbe-press-release.zip` / `.skill` 은 저장소 문서를 **복사해 담은 것**이라 자동으로 갱신되지 않습니다.
 다시 만들지 않으면 저장소와 Skill 의 기준이 어긋납니다.
 
 **수치를 고칠 때는 반드시 재분석 결과를 근거로 하십시오.**

@@ -94,21 +94,27 @@ def main() -> int:
             shutil.copy2(src, dst)
             n += 1
 
-    if os.path.exists(out):
-        os.remove(out)
-    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
+    zip_out = os.path.join(root, "%s.zip" % SKILL_NAME)
+    for path in (out, zip_out):
+        if os.path.exists(path):
+            os.remove(path)
+    with zipfile.ZipFile(zip_out, "w", zipfile.ZIP_DEFLATED) as z:
         for base, _dirs, files in os.walk(stage):
             for name in sorted(files):
                 p = os.path.join(base, name)
                 z.write(p, os.path.relpath(p, tmp))
+    shutil.copy2(zip_out, out)          # 대화창 공유용 사본 (확장자만 다름)
     shutil.rmtree(tmp, ignore_errors=True)
 
-    print("만들었습니다: %s" % out)
-    print("  파일 %d개 / %.0fKB" % (n, os.path.getsize(out) / 1024))
+    print("만들었습니다 (파일 %d개 / %.0fKB)" % (n, os.path.getsize(zip_out) / 1024))
+    print("  %s   ← Claude 에 업로드해 설치할 때" % os.path.basename(zip_out))
+    print("  %s ← 대화창으로 파일을 건넬 때" % os.path.basename(out))
     print()
-    print("이 파일을 받는 사람은 열기만 하면 Skill 이 설치됩니다.")
-    print("GitHub 에 올리면 아래 주소로 바로 내려받을 수 있습니다.")
-    print("  https://github.com/kain9012-bit/jbe-press-release-assistant/raw/main/%s.skill" % SKILL_NAME)
+    print("설치 방법: Customize > Skills > [+] > + Create skill > Upload a skill")
+    print("           → %s 업로드" % os.path.basename(zip_out))
+    print()
+    print("GitHub 내려받기 주소:")
+    print("  https://github.com/kain9012-bit/jbe-press-release-assistant/raw/main/%s.zip" % SKILL_NAME)
     return 0
 
 

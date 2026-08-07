@@ -7,12 +7,30 @@ Custom GPT 링크만 열면 됩니다 → [chatgpt-usage.md](chatgpt-usage.md)
 
 ---
 
-## 0. Skill 만 쓸 거라면 — 파일 하나로 끝
+## 0. Skill 만 쓸 거라면 — ZIP 하나로 끝
 
-📥 **[jbe-press-release.skill 내려받기](https://github.com/kain9012-bit/jbe-press-release-assistant/raw/main/jbe-press-release.skill)**
+### 설치 방법
 
-받은 파일을 열면 Skill 이 설치됩니다. **아래 1~2번은 건너뛰어도 됩니다.**
+1. **먼저 코드 실행을 켭니다.** Skill 은 코드 실행이 켜져 있어야 동작합니다.
+   `설정 > 기능(Capabilities)` → **코드 실행 및 파일 생성** 켜기
+   (Team·Enterprise 요금제는 조직 관리자가 `조직 설정 > Skills` 에서 켜야 합니다)
 
+2. 아래 파일을 내려받습니다.
+
+   📥 **[jbe-press-release.zip 내려받기](https://github.com/kain9012-bit/jbe-press-release-assistant/raw/main/jbe-press-release.zip)**
+
+3. **Customize > Skills** 로 갑니다.
+
+4. **`+`** → **`+ Create skill`** → **`Upload a skill`**
+
+5. 내려받은 **`jbe-press-release.zip`** 을 그대로 올립니다. 압축을 풀지 마십시오.
+
+6. 목록에 `jbe-press-release` 가 생기면 **토글을 켭니다.**
+
+> 잘 안 되면 `설정 > 기능` 에서 코드 실행이 켜져 있는지 먼저 확인하십시오.
+> 이 항목이 꺼져 있으면 Skills 메뉴 자체가 보이지 않거나 회색으로 표시됩니다.
+
+**아래 1~2번은 건너뛰어도 됩니다.**
 검수 스크립트를 직접 돌리거나 기준을 갱신하려는 경우에만 저장소를 통째로 받으십시오.
 
 ---
