@@ -1,0 +1,28 @@
+# 수집한 원자료 — 용량이 크고 다시 만들 수 있음
+data/corpus.csv
+data/hwp-corpus.csv
+data/hwp-all*.csv
+data/hwp-new.csv
+data/metrics-records.csv
+data/test.csv
+data/hwp_files/
+
+# 작업 중 산출물
+*.hwpx
+!templates/jbe-press-release-form.hwpx
+!examples/sample-output.hwpx
+draft.txt
+debug_*.html
+
+# 파이썬
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 편집기·OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
