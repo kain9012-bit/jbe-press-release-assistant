@@ -7,6 +7,11 @@ data/metrics-records.csv
 data/test.csv
 data/hwp_files/
 
+# 원본 화면녹화 — 용량이 큼. 저장소에는 docs/media/ 의 압축본만 둔다
+/*.mp4
+/*.mkv
+/*.mov
+
 # 작업 중 산출물
 *.hwpx
 !templates/jbe-press-release-form.hwpx

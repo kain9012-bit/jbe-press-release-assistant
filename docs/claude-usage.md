@@ -14,26 +14,35 @@
 
 ## 1. 설치
 
-### 설치 방법
+**56초짜리 영상 그대로 따라 하시면 됩니다.** 소리는 없습니다.
+
+![Skill 설치 과정](https://raw.githubusercontent.com/kain9012-bit/jbe-press-release-assistant/main/docs/media/skill-install.gif)
+
+### 설치 방법 (Claude 데스크톱 앱)
 
 1. **먼저 코드 실행을 켭니다.** Skill 은 코드 실행이 켜져 있어야 동작합니다.
-   `설정 > 기능(Capabilities)` → **코드 실행 및 파일 생성** 켜기
-   (Team·Enterprise 요금제는 조직 관리자가 `조직 설정 > Skills` 에서 켜야 합니다)
+   `설정 > 기능` → **코드 실행 및 파일 생성** 켜기
 
 2. 아래 파일을 내려받습니다.
 
    📥 **[jbe-press-release.zip 내려받기](https://github.com/kain9012-bit/jbe-press-release-assistant/raw/main/jbe-press-release.zip)**
 
-3. **Customize > Skills** 로 갑니다.
+3. 입력창 왼쪽 **`+`** → **`스킬`** → **`스킬 관리`**
 
-4. **`+`** → **`+ Create skill`** → **`Upload a skill`**
+4. 스킬 창 오른쪽 위 **`추가 ▾`** → **`스킬 업로드`**
 
-5. 내려받은 **`jbe-press-release.zip`** 을 그대로 올립니다. 압축을 풀지 마십시오.
+5. **`jbe-press-release.zip`** 을 끌어다 놓습니다. 압축을 풀지 마십시오.
 
-6. 목록에 `jbe-press-release` 가 생기면 **토글을 켭니다.**
+6. **보안 검사 1~2분** 을 기다립니다.
+   `jbe-press-release을(를) 업로드했습니다` 알림이 뜨면 끝입니다.
+
+7. 새 대화에서 **`/jbe-press-release`** 로 부릅니다.
+
+> 웹 브라우저의 Claude 는 메뉴 이름이 다릅니다.
+> `Customize > Skills` → `+` → `+ Create skill` → `Upload a skill`
 
 > 잘 안 되면 `설정 > 기능` 에서 코드 실행이 켜져 있는지 먼저 확인하십시오.
-> 이 항목이 꺼져 있으면 Skills 메뉴 자체가 보이지 않거나 회색으로 표시됩니다.
+> 이 항목이 꺼져 있으면 스킬 메뉴 자체가 보이지 않거나 회색으로 표시됩니다.
 
 > 검수 스크립트(`validate_press_release.py`)를 명령줄에서 직접 돌리려면
 > 저장소도 함께 받아 두십시오. Skill 안에도 들어 있지만 경로를 찾기 번거롭습니다.

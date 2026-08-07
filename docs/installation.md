@@ -9,26 +9,46 @@ Custom GPT 링크만 열면 됩니다 → [chatgpt-usage.md](chatgpt-usage.md)
 
 ## 0. Skill 만 쓸 거라면 — ZIP 하나로 끝
 
-### 설치 방법
+### 설치 영상
+
+먼저 한 번 보시면 아래 글이 훨씬 쉽습니다. **56초, 소리 없음.**
+
+![Skill 설치 과정](media/skill-install.gif)
+
+### 설치 방법 (Claude 데스크톱 앱)
 
 1. **먼저 코드 실행을 켭니다.** Skill 은 코드 실행이 켜져 있어야 동작합니다.
-   `설정 > 기능(Capabilities)` → **코드 실행 및 파일 생성** 켜기
-   (Team·Enterprise 요금제는 조직 관리자가 `조직 설정 > Skills` 에서 켜야 합니다)
+   `설정 > 기능` → **코드 실행 및 파일 생성** 켜기
+   (Team·Enterprise 요금제는 조직 관리자가 조직 설정에서 켜야 합니다)
 
 2. 아래 파일을 내려받습니다.
 
    📥 **[jbe-press-release.zip 내려받기](https://github.com/kain9012-bit/jbe-press-release-assistant/raw/main/jbe-press-release.zip)**
 
-3. **Customize > Skills** 로 갑니다.
+3. 입력창 왼쪽의 **`+`** 를 누르고 → **`스킬`** → **`스킬 관리`** 를 고릅니다.
 
-4. **`+`** → **`+ Create skill`** → **`Upload a skill`**
+4. 스킬 창 오른쪽 위의 **`추가 ▾`** → **`스킬 업로드`** 를 누릅니다.
 
-5. 내려받은 **`jbe-press-release.zip`** 을 그대로 올립니다. 압축을 풀지 마십시오.
+5. 내려받은 **`jbe-press-release.zip`** 을 끌어다 놓거나, 상자를 눌러 파일을 고릅니다.
+   **압축을 풀지 마십시오.** ZIP 파일 그대로 올려야 합니다.
 
-6. 목록에 `jbe-press-release` 가 생기면 **토글을 켭니다.**
+6. **보안 검사가 1~2분 걸립니다.** 화면을 닫지 말고 기다리십시오.
+   끝나면 `jbe-press-release을(를) 업로드했습니다` 알림이 뜨고
+   목록 맨 위에 `jbe-press-release` / 작성자 `사용자` 로 나타납니다.
+
+7. 새 대화에서 **`/jbe-press-release`** 를 입력하면 불러집니다.
+
+> **`.skill` 파일도 됩니다.** 파일 선택 창의 형식이 `*.zip;*.skill` 이고,
+> 업로드 창에도 "`.zip` 또는 `.skill` 파일에는 SKILL.md 파일이 포함되어야 합니다" 라고 적혀 있습니다.
+> 다만 브라우저가 `.skill` 확장자를 낯설게 다루는 경우가 있어 **ZIP 을 권합니다.**
 
 > 잘 안 되면 `설정 > 기능` 에서 코드 실행이 켜져 있는지 먼저 확인하십시오.
-> 이 항목이 꺼져 있으면 Skills 메뉴 자체가 보이지 않거나 회색으로 표시됩니다.
+> 이 항목이 꺼져 있으면 스킬 메뉴 자체가 보이지 않거나 회색으로 표시됩니다.
+
+### 웹 브라우저의 Claude 를 쓴다면
+
+메뉴 이름이 다릅니다. `Customize > Skills` → **`+`** → **`+ Create skill`** →
+**`Upload a skill`** 순서로 같은 ZIP 을 올리십시오.
 
 **아래 1~2번은 건너뛰어도 됩니다.**
 검수 스크립트를 직접 돌리거나 기준을 갱신하려는 경우에만 저장소를 통째로 받으십시오.

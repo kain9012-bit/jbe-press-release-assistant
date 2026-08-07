@@ -202,6 +202,56 @@ python build_skill.py
 **수치를 고칠 때는 반드시 재분석 결과를 근거로 하십시오.**
 [CONTRIBUTING.md](../CONTRIBUTING.md) 의 "기준을 고칠 때의 원칙" 참조.
 
+### 설치 화면이 바뀌었을 때 — 영상 다시 만들기
+
+앱 메뉴 이름이나 위치가 바뀌면 `docs/media/` 의 설치 영상도 다시 찍어야 합니다.
+
+**찍기 전에 화면을 정리하십시오.** 화면녹화에는 생각보다 많은 것이 찍힙니다.
+
+| 찍히는 것 | 처리 |
+|---|---|
+| 왼쪽 대화 목록 (업무 프로젝트명이 그대로 보임) | 사이드바를 접거나, 아래 명령으로 가리기 |
+| 파일 탐색기의 내려받기 폴더 목록 | 빈 폴더에 ZIP 만 두고 찍기 |
+| 계정명·이메일 | 화면 왼쪽 아래 |
+| 작업표시줄의 다른 프로그램 | 전체화면으로 찍기 |
+
+원본을 그대로 두고 가리는 방법입니다. (ffmpeg 필요, 무료)
+
+```
+ffmpeg -i 원본.mp4 \
+  -filter_complex "[0:v]split=3[a][b][c]; \
+    [b]crop=292:1198:0:0,gblur=sigma=12[sb]; \
+    [c]crop=1918:46:0:1152,gblur=sigma=12[bb]; \
+    [a][sb]overlay=0:0[t]; [t][bb]overlay=0:1152,fps=20,scale=1600:-2[v]" \
+  -map "[v]" -c:v libx264 -crf 20 -preset veryslow -tune stillimage \
+  -pix_fmt yuv420p -an -movflags +faststart docs/media/skill-install.mp4
+```
+
+`crop=너비:높이:x:y` 의 숫자는 원본 해상도에 맞춰 바꾸십시오.
+GIF 로 바꾸는 것은 두 단계입니다.
+
+```
+ffmpeg -i docs/media/skill-install.mp4 -vf "fps=8,scale=900:-1,palettegen" -y pal.png
+ffmpeg -i docs/media/skill-install.mp4 -i pal.png \
+  -lavfi "fps=8,scale=900:-1[x];[x][1:v]paletteuse" -y docs/media/skill-install.gif
+```
+
+**원본 mp4 를 저장소에 커밋하지 마십시오.** `.gitignore` 가 루트의 `*.mp4` 를 거릅니다.
+
+#### 왜 GIF 를 쓰는가
+
+GitHub 은 README 에서 **`<video>` 태그를 제거합니다.** 저장소에 mp4 를 넣고
+경로로 참조해도 재생되지 않습니다. README 안에서 움직이는 화면을 보여 주는
+방법은 **GIF 뿐**입니다.
+
+재생·정지가 되는 진짜 재생기를 넣으려면 GitHub 웹에서 파일을 **끌어다 놓아**
+GitHub 이 호스팅하게 해야 합니다. 무료 요금제는 **10MB** 까지입니다.
+
+1. github.com 에서 `README.md` → 연필(편집) 아이콘
+2. 영상을 넣을 자리에 `docs/media/skill-install.mp4` 를 **끌어다 놓기**
+3. `https://github.com/user-attachments/assets/...` 주소로 자동 변환됨
+4. `Commit changes`
+
 ### 서식이 바뀌었을 때
 
 2026년 7월에 한 번 바뀐 적이 있습니다. 또 바뀌면:

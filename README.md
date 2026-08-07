@@ -69,12 +69,38 @@
 | **한글파일 읽기** | 어려움 | 됨 (`.hwp` / `.hwpx`) |
 | **안내 문서** | [chatgpt-usage.md](docs/chatgpt-usage.md) | [claude-usage.md](docs/claude-usage.md) |
 
-### Skill 설치
+### Skill 설치 — 1분
 
 📥 **[jbe-press-release.zip 내려받기](https://github.com/kain9012-bit/jbe-press-release-assistant/raw/main/jbe-press-release.zip)**
 
-받은 ZIP 을 **Customize > Skills → `+` → `+ Create skill` → `Upload a skill`** 로 올립니다.
-압축을 풀 필요는 없습니다. 코드 실행이 켜져 있어야 합니다.
+내려받은 ZIP 을 Claude 데스크톱 앱에 올리면 끝입니다. **압축을 풀지 마십시오.**
+
+| | 하는 일 |
+|---|---|
+| 1 | 입력창 왼쪽 **`+`** → **`스킬`** → **`스킬 관리`** |
+| 2 | 스킬 창 오른쪽 위 **`추가 ▾`** → **`스킬 업로드`** |
+| 3 | 내려받은 **`jbe-press-release.zip`** 을 끌어다 놓기 |
+| 4 | 보안 검사 **1~2분** 대기 → 목록에 `jbe-press-release` 가 생깁니다 |
+| 5 | 새 대화에서 **`/jbe-press-release`** 로 부릅니다 |
+
+<details>
+<summary><b>▶ 설치 영상 보기 (56초, 소리 없음)</b></summary>
+
+<br>
+
+![Skill 설치 과정](docs/media/skill-install.gif)
+
+</details>
+
+<!-- ───────────────────────────────────────────────────────────────
+  영상 재생기를 넣으려면:
+  GitHub 웹에서 이 파일을 편집(연필 아이콘)하고, 이 주석 자리에
+  docs/media/skill-install.mp4 파일을 끌어다 놓으십시오.
+  GitHub 이 자동으로 재생기 주소로 바꿔 줍니다. (저장소 경로로는 재생되지 않습니다)
+─────────────────────────────────────────────────────────────── -->
+
+> 잘 안 되면 `설정 > 기능` 에서 **코드 실행 및 파일 생성**이 켜져 있는지 확인하십시오.
+> 꺼져 있으면 스킬 메뉴가 보이지 않습니다.
 
 자세한 절차는 **[docs/installation.md](docs/installation.md)**,
 사용법은 **[docs/claude-usage.md](docs/claude-usage.md)** 를 보십시오.
