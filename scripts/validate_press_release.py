@@ -51,30 +51,46 @@ from typing import Dict, List, Optional, Tuple
 # 기준값 — docs/analysis-report.md 에서 산출
 # ─────────────────────────────────────────────────────────────
 
-# 유형: (한글명, 최소권장, 표준하한, 표준상한, 상한선)
+# 유형: (한글명, 경고하한 P10, 목표하한 Q1, 목표상한 Q3, 경고상한 Tukey)
+#
+#   목표 구간(Q1~Q3) = 작성할 때 노리는 범위. 실제 보도자료의 절반이 여기 속한다.
+#   경고 임계(P10~Tukey) = 검수에서 경고를 띄우는 선. 실제의 약 90%가 이 안에 든다.
+#
+#   두 값을 구분하는 이유: 목표 구간을 그대로 경고 임계로 쓰면
+#   정상적인 보도자료의 절반에 경고가 떠서, 담당자가 경고를 무시하게 된다.
 LENGTH_STANDARDS: Dict[str, Tuple[str, int, int, int, int]] = {
-    "event":     ("행사·연수 개최형",     586, 590,  820, 1179),
-    "policy":    ("정책·사업 발표형",     642, 640,  910, 1318),
-    "visit":     ("교육감 현장 행보형",   551, 550,  920, 1474),
-    "agreement": ("협약·간담회형",        598, 600,  860, 1240),
-    "recruit":   ("공모·모집형",          643, 640,  900, 1278),
-    "result":    ("성과·결과 발표형",     670, 670,  950, 1375),
-    "personnel": ("인사·조직 발표형",     539, 540,  760, 1102),
-    "award":     ("수상·선정·평가결과형", 650, 650,  860, 1183),
-    "notice":    ("공고·안내형",          671, 670,  930, 1323),
-    "campaign":  ("캠페인·홍보형",        644, 640,  890, 1253),
-    "donation":  ("기증·나눔형",          459, 460,  660,  955),
-    "plan":      ("기획·종합정책형",      832, 830, 1330, 2069),
-    "all":       ("전체 기준",            610, 610,  870, 1260),
+    "event":     ("행사·연수 개최형",     497, 590,  820, 1180),
+    "policy":    ("정책·사업 발표형",     557, 640,  910, 1319),
+    "visit":     ("교육감 현장 행보형",   445, 550,  920, 1475),
+    "agreement": ("협약·간담회형",        504, 600,  860, 1240),
+    "recruit":   ("공모·모집형",          556, 640,  900, 1278),
+    "result":    ("성과·결과 발표형",     593, 670,  950, 1376),
+    "personnel": ("인사·조직 발표형",     432, 540,  760, 1102),
+    "award":     ("수상·선정·평가결과형", 547, 650,  860, 1183),
+    "notice":    ("공고·안내형",          553, 670,  930, 1324),
+    "campaign":  ("캠페인·홍보형",        576, 640,  890, 1253),
+    "donation":  ("기증·나눔형",          393, 460,  660,  956),
+    "plan":      ("기획·종합정책형",      728, 830, 1330, 2070),
+    "all":       ("전체 기준",            511, 610,  870, 1260),
 }
 
-TITLE_MIN, TITLE_MAX = 23, 27
-TITLE_HARD_MAX = 30
-SUB_MIN, SUB_MAX = 38, 43
-SUB_HARD_MIN, SUB_HARD_MAX = 27, 49
-LEAD_MIN, LEAD_MAX = 55, 87
-PARA_MIN, PARA_MAX = 6, 9
-QUOTE_MIN, QUOTE_MAX = 59, 83
+# (목표 Q1~Q3, 경고 P10~P90, 오류 임계)  ← 위 설명과 같은 원칙
+TITLE_MIN, TITLE_MAX = 23, 27          # 목표
+TITLE_WARN_LO, TITLE_WARN_HI = 20, 31  # P5~P95
+TITLE_HARD_MAX = 35                    # 관측 상위 1% 밖 → 오류
+
+SUB_MIN, SUB_MAX = 38, 43              # 목표 (새 서식)
+SUB_WARN_LO, SUB_WARN_HI = 31, 45      # P5~P95
+SUB_HARD_MIN, SUB_HARD_MAX = 20, 60    # 이 밖은 오류
+
+LEAD_MIN, LEAD_MAX = 55, 87            # 목표
+LEAD_WARN_LO, LEAD_WARN_HI = 37, 111   # P5~P95
+
+PARA_MIN, PARA_MAX = 6, 9              # 목표
+PARA_WARN_LO, PARA_WARN_HI = 5, 12     # P5~P95
+
+QUOTE_MIN, QUOTE_MAX = 59, 83          # 목표
+QUOTE_WARN_LO, QUOTE_WARN_HI = 49, 104 # P5~P95
 
 WEEKDAYS = "월화수목금토일"
 
@@ -298,23 +314,26 @@ def check(doc: Dict[str, object], type_code: str) -> Report:
     body_text = "\n\n".join(body_plain)
     full_text = str(doc["raw"])
 
-    name, lo_min, std_lo, std_hi, hard = LENGTH_STANDARDS[type_code]
+    name, warn_lo, target_lo, target_hi, warn_hi = LENGTH_STANDARDS[type_code]
 
     # ── 분량 ──
     chars = len(body_text.replace("\n\n", ""))
     chars_ns = len(re.sub(r"\s", "", body_text))
     if not body:
         r.err("본문", "본문을 찾지 못했습니다. 입력 형식을 확인하세요.")
-    elif chars < lo_min:
-        r.warn("본문 분량", "%d자 — %s 최소 권장 %d자 미만입니다. "
-                            "글을 늘리지 말고 빠진 정보를 확인하세요." % (chars, name, lo_min))
-    elif chars > hard:
+    elif chars < warn_lo:
+        r.warn("본문 분량", "%d자 — %s 하위 10%% 미만입니다(목표 %d~%d자). "
+                            "글을 늘리지 말고 빠진 정보를 확인하세요."
+               % (chars, name, target_lo, target_hi))
+    elif chars > warn_hi:
         r.warn("본문 분량", "%d자 — 상한선 %d자를 넘었습니다. 두 건으로 나눌지 검토하세요."
-               % (chars, hard))
-    elif std_lo <= chars <= std_hi:
-        r.ok("본문 분량", "%d자 (공백 제외 %d자) — %s 표준 %d~%d자" % (chars, chars_ns, name, std_lo, std_hi))
+               % (chars, warn_hi))
+    elif target_lo <= chars <= target_hi:
+        r.ok("본문 분량", "%d자 (공백 제외 %d자) — %s 목표 %d~%d자 안"
+             % (chars, chars_ns, name, target_lo, target_hi))
     else:
-        r.ok("본문 분량", "%d자 (공백 제외 %d자) — %s 허용 범위" % (chars, chars_ns, name))
+        r.ok("본문 분량", "%d자 (공백 제외 %d자) — %s 목표 %d~%d자에서 벗어나나 정상 범위"
+             % (chars, chars_ns, name, target_lo, target_hi))
 
     # ── 제목 ──
     if not title:
@@ -322,12 +341,16 @@ def check(doc: Dict[str, object], type_code: str) -> Report:
     else:
         n = len(title)
         if n > TITLE_HARD_MAX:
-            r.err("제목 길이", "%d자 — %d자를 넘었습니다. 줄이세요. (권장 %d~%d자)"
+            r.err("제목 길이", "%d자 — %d자를 넘었습니다. 줄이세요. (목표 %d~%d자)"
                   % (n, TITLE_HARD_MAX, TITLE_MIN, TITLE_MAX))
-        elif not (TITLE_MIN <= n <= TITLE_MAX):
-            r.warn("제목 길이", "%d자 — 권장 %d~%d자" % (n, TITLE_MIN, TITLE_MAX))
+        elif not (TITLE_WARN_LO <= n <= TITLE_WARN_HI):
+            r.warn("제목 길이", "%d자 — 실측 상·하위 5%% 밖입니다. (목표 %d~%d자)"
+                   % (n, TITLE_MIN, TITLE_MAX))
+        elif TITLE_MIN <= n <= TITLE_MAX:
+            r.ok("제목 길이", "%d자 — 목표 %d~%d자 안" % (n, TITLE_MIN, TITLE_MAX))
         else:
-            r.ok("제목 길이", "%d자" % n)
+            r.ok("제목 길이", "%d자 — 목표(%d~%d자)에서 벗어나나 정상 범위"
+                 % (n, TITLE_MIN, TITLE_MAX))
         if re.search(r"[!?]\s*$", title):
             r.warn("제목 부호", "느낌표·물음표로 끝납니다. 실측 0.7%로 거의 쓰지 않습니다.")
 
@@ -339,12 +362,16 @@ def check(doc: Dict[str, object], type_code: str) -> Report:
             r.warn("부제 개수", "%d개 — 1개가 기본(73.5%%), 2개까지 권장" % len(subs))
         longest = max(len(s) for s in subs)
         if not (SUB_HARD_MIN <= longest <= SUB_HARD_MAX):
-            r.err("부제 길이", "%d자 — 실측 범위 %d~%d자를 벗어났습니다. (권장 %d~%d자)"
-                  % (longest, SUB_HARD_MIN, SUB_HARD_MAX, SUB_MIN, SUB_MAX))
-        elif not (SUB_MIN <= longest <= SUB_MAX):
-            r.warn("부제 길이", "%d자 — 권장 %d~%d자" % (longest, SUB_MIN, SUB_MAX))
+            r.err("부제 길이", "%d자 — 실측 범위를 크게 벗어났습니다. (목표 %d~%d자)"
+                  % (longest, SUB_MIN, SUB_MAX))
+        elif not (SUB_WARN_LO <= longest <= SUB_WARN_HI):
+            r.warn("부제 길이", "%d자 — 실측 상·하위 5%% 밖입니다. (목표 %d~%d자)"
+                   % (longest, SUB_MIN, SUB_MAX))
+        elif SUB_MIN <= longest <= SUB_MAX:
+            r.ok("부제 길이", "%d자 — 목표 %d~%d자 안" % (longest, SUB_MIN, SUB_MAX))
         else:
-            r.ok("부제 길이", "%d자" % longest)
+            r.ok("부제 길이", "%d자 — 목표(%d~%d자)에서 벗어나나 정상 범위"
+                 % (longest, SUB_MIN, SUB_MAX))
         if not any("…" in s for s in subs):
             r.warn("부제 구조", "‘…’ 로 두 정보를 잇는 구조를 권장합니다. (새 서식 80.0%)")
         if not any(re.search(r"\d", s) for s in subs):
@@ -353,10 +380,14 @@ def check(doc: Dict[str, object], type_code: str) -> Report:
     # ── 문단 구조 ──
     if body:
         n = len(body)
-        if not (PARA_MIN <= n <= PARA_MAX):
-            r.warn("문단 수", "%d문단 — 권장 %d~%d문단" % (n, PARA_MIN, PARA_MAX))
+        if not (PARA_WARN_LO <= n <= PARA_WARN_HI):
+            r.warn("문단 수", "%d문단 — 실측 상·하위 5%% 밖입니다. (목표 %d~%d문단)"
+                   % (n, PARA_MIN, PARA_MAX))
+        elif PARA_MIN <= n <= PARA_MAX:
+            r.ok("문단 수", "%d문단 — 목표 %d~%d문단 안" % (n, PARA_MIN, PARA_MAX))
         else:
-            r.ok("문단 수", "%d문단" % n)
+            r.ok("문단 수", "%d문단 — 목표(%d~%d)에서 벗어나나 정상 범위"
+                 % (n, PARA_MIN, PARA_MAX))
 
         multi = [i + 1 for i, p in enumerate(body_plain)
                  if len([s for s in SENT_END.split(p) if s.strip()]) > 1]
@@ -377,10 +408,11 @@ def check(doc: Dict[str, object], type_code: str) -> Report:
     # ── 리드문 ──
     if body_plain:
         lead = body_plain[0]
-        if not (LEAD_MIN <= len(lead) <= LEAD_MAX):
-            r.warn("리드문 길이", "%d자 — 권장 %d~%d자" % (len(lead), LEAD_MIN, LEAD_MAX))
+        if not (LEAD_WARN_LO <= len(lead) <= LEAD_WARN_HI):
+            r.warn("리드문 길이", "%d자 — 실측 상·하위 5%% 밖입니다. (목표 %d~%d자)"
+                   % (len(lead), LEAD_MIN, LEAD_MAX))
         else:
-            r.ok("리드문", "%d자, 한 문장" % len(lead))
+            r.ok("리드문", "%d자 (목표 %d~%d자)" % (len(lead), LEAD_MIN, LEAD_MAX))
         if not lead.startswith(ORG_FULL):
             if re.match(r"^(전북교육청|도교육청)", lead):
                 r.err("리드문 시작", "약칭으로 시작합니다. 첫 등장은 ‘%s’ 여야 합니다. "
@@ -396,12 +428,12 @@ def check(doc: Dict[str, object], type_code: str) -> Report:
     else:
         if body_plain and not QUOTE_RE.search(body_plain[-1]):
             r.warn("인용문 위치", "마지막 문단이 인용문이 아닙니다. 실측 86.5%가 인용문으로 끝맺습니다.")
-        bad = [len(q) for q in quotes if not (QUOTE_MIN <= len(q) <= QUOTE_MAX)]
+        bad = [len(q) for q in quotes if not (QUOTE_WARN_LO <= len(q) <= QUOTE_WARN_HI)]
         if bad:
-            r.warn("인용문 길이", "%s자 도막이 권장 %d~%d자를 벗어납니다."
+            r.warn("인용문 길이", "%s자 도막이 실측 상·하위 5%% 밖입니다. (목표 %d~%d자)"
                    % (", ".join(map(str, bad)), QUOTE_MIN, QUOTE_MAX))
         else:
-            r.ok("인용문", "%d도막, 길이 적정" % len(quotes))
+            r.ok("인용문", "%d도막 (목표 %d~%d자)" % (len(quotes), QUOTE_MIN, QUOTE_MAX))
 
     # ── 날짜와 요일 ──
     mismatch, checked = [], 0
@@ -495,8 +527,8 @@ def main() -> int:
     if args.list_types:
         print("유형 코드           이름                   표준 분량")
         print("-" * 58)
-        for code, (name, _lo, s1, s2, _h) in LENGTH_STANDARDS.items():
-            print("%-18s %-20s %d~%d자" % (code, name, s1, s2))
+        for code, (name, _p10, t1, t2, _hi) in LENGTH_STANDARDS.items():
+            print("%-18s %-20s %d~%d자" % (code, name, t1, t2))
         return 0
 
     if not args.path:
