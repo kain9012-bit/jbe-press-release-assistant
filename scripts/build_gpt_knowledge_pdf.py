@@ -249,6 +249,29 @@ def main():
         for bad, (good, n) in sorted(all_swapped.items()):
             print("    %s → %s   %d곳" % (bad, good, n))
 
+    # 한 파일로 합친 판(지침.pdf) — 통째로 읽거나 인쇄할 때 쓴다
+    try:
+        from pypdf import PdfWriter
+        w = PdfWriter()
+        n_merged = 0
+        for _no, _src, name, _why in KNOWLEDGE:
+            f = os.path.join(outdir, name)
+            if os.path.exists(f):
+                w.append(f)
+                n_merged += 1
+        if n_merged == len(KNOWLEDGE):
+            with open(os.path.join(outdir, "지침.pdf"), "wb") as fh:
+                w.write(fh)
+            print()
+            print("  ✓ 지침.pdf              %d개를 한 파일로 합쳤습니다" % n_merged)
+        else:
+            print()
+            print("  · 지침.pdf 는 만들지 않았습니다 (%d/%d 개만 있음)"
+                  % (n_merged, len(KNOWLEDGE)))
+    except ImportError:
+        print()
+        print("  · 지침.pdf 를 만들려면 pypdf 가 필요합니다 (pip install pypdf)")
+
     rows = "\n".join(
         "| `%s` | %s |" % (name, why) for _no, _src, name, why in KNOWLEDGE)
     with open(os.path.join(outdir, "README.md"), "w", encoding="utf-8") as f:
