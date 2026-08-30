@@ -120,7 +120,7 @@ GPT 를 처음 열었을 때 보이는 설명입니다.
 
 ## 6. 지식 파일 (Knowledge)
 
-아래 9개를 올립니다. 저장소의 파일을 그대로 쓰면 됩니다.
+아래 10개를 올립니다. 저장소의 파일을 그대로 쓰면 됩니다.
 
 | 파일 | 왜 필요한가 |
 |---|---|
@@ -128,6 +128,7 @@ GPT 를 처음 열었을 때 보이는 설명입니다.
 | `references/press-release-types.md` | 13개 유형 판별 + 유형별 필수 요소 |
 | `references/title-and-lead-guide.md` | 제목·부제·리드문 |
 | `references/quotation-guide.md` | 인용문 처리 — **사실 창작 방지의 핵심** |
+| `references/public-language-guide.md` | 공공언어 기준 — 국립국어원 공문서등 평가 대비 |
 | `references/notation-guide.md` | 기관명·날짜·숫자 표기 |
 | `references/prohibited-practices.md` | 금지 사항 |
 | `references/quality-checklist.md` | 검수 |
@@ -138,7 +139,7 @@ GPT 를 처음 열었을 때 보이는 설명입니다.
 
 | 파일 | 왜 |
 |---|---|
-| `templates/*-release.md` (유형별) | 9개 제한에 맞추기 위해 제외. 필요하면 자주 쓰는 유형 2~3개만 추가 |
+| `templates/*-release.md` (유형별) | 파일 수를 줄이려고 제외. 필요하면 자주 쓰는 유형 2~3개만 추가 |
 | `scripts/*.py` | GPT 는 스크립트를 실행하지 않습니다 |
 | `templates/*.hwpx` | GPT 는 파일을 만들지 않습니다 |
 | `data/*.csv` | 용량이 크고 GPT 가 쓸 일이 없습니다 |
