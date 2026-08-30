@@ -56,6 +56,28 @@ INCLUDE_DIRS = [
 ]
 
 
+def read_version(root):
+    """SKILL.md 와 CHANGELOG.md 의 버전을 읽어 견준다.
+
+    둘이 어긋난 채로 배포하면 사용자가 어느 판을 쓰는지 알 수 없게 된다.
+    실제로 .skill 파일과 저장소가 어긋난 적이 있어 검사를 넣었다."""
+    import re
+    skill = changelog = None
+    try:
+        t = open(os.path.join(root, "SKILL.md"), encoding="utf-8").read()
+        m = re.search(r"\*\*버전 (v[\d.]+)\*\*", t)
+        skill = m.group(1) if m else None
+    except OSError:
+        pass
+    try:
+        t = open(os.path.join(root, "CHANGELOG.md"), encoding="utf-8").read()
+        m = re.search(r"^## \[([\d.]+)\]", t, re.M)
+        changelog = "v" + m.group(1) if m else None
+    except OSError:
+        pass
+    return skill, changelog
+
+
 def main() -> int:
     here = os.path.dirname(os.path.abspath(__file__))
     root = os.path.abspath(os.path.join(here, ".."))
@@ -105,6 +127,15 @@ def main() -> int:
                 z.write(p, os.path.relpath(p, tmp))
     shutil.copy2(zip_out, out)          # 대화창 공유용 사본 (확장자만 다름)
     shutil.rmtree(tmp, ignore_errors=True)
+
+    sv, cv = read_version(root)
+    if sv and cv and sv != cv:
+        print("⚠ 버전이 어긋납니다 — SKILL.md %s / CHANGELOG.md %s" % (sv, cv))
+        print("  둘을 맞춘 뒤 다시 만드십시오. 어긋난 채 배포하면")
+        print("  사용자가 자기가 쓰는 판을 알 수 없습니다.")
+        print()
+    elif sv:
+        print("버전 %s" % sv)
 
     print("만들었습니다 (파일 %d개 / %.0fKB)" % (n, os.path.getsize(zip_out) / 1024))
     print("  %s   ← Claude 에 업로드해 설치할 때" % os.path.basename(zip_out))

@@ -90,7 +90,11 @@
 > 잘 안 되면 `설정 > 기능` 에서 **코드 실행 및 파일 생성**이 켜져 있는지 확인하십시오.
 > 꺼져 있으면 스킬 메뉴가 보이지 않습니다.
 
-자세한 절차는 **[docs/installation.md](docs/installation.md)**,
+**이미 설치하셨다면** — 기준이 갱신돼도 설치해 둔 스킬은 옛 기준으로 계속 씁니다.
+대화창에 `/jbe-press-release 버전 알려줘` 로 확인하고,
+[CHANGELOG.md](CHANGELOG.md) 맨 위 버전과 다르면 위 ZIP 을 다시 올리십시오.
+자세한 절차는 [docs/installation.md](docs/installation.md) 의 `0-1` 항목에 있습니다.
+
 사용법은 **[docs/claude-usage.md](docs/claude-usage.md)** 를 보십시오.
 
 Skill 을 지원하지 않는 AI 를 쓴다면
@@ -106,6 +110,8 @@ Skill 을 지원하지 않는 AI 를 쓴다면
 - **인용문 안전장치** — 발언 자료가 없으면 `[검토용 발언 초안]` 으로 분리 표시합니다.
 - **한글 양식 출력** — 공식 `.hwpx` 양식에 채워 넣은 파일을 만듭니다. (Skill)
 - **기계 검수** — 날짜·요일 불일치, 옛 기관명, 중복 문단 등을 잡아냅니다. (Skill)
+- **공공언어 기준** — 국립국어원 공문서등 평가 기준(용이성·정확성·소통성)에 맞춰 다듬습니다.
+  기준 자료의 규칙을 보도자료 3,826건에 대조해 **실제로 걸리는 것만** 넣었습니다.
 
 ---
 
@@ -134,6 +140,7 @@ jbe-press-release-assistant/
 │  ├─ press-release-types.md     13개 유형 판별 + 필수 요소
 │  ├─ title-and-lead-guide.md    제목·부제·리드문
 │  ├─ quotation-guide.md         인용문 (사실 창작 방지)
+│  ├─ public-language-guide.md   공공언어 기준 (국립국어원 공문서등 평가)
 │  ├─ notation-guide.md          기관명·날짜·숫자 표기
 │  ├─ style-guide.md             문체
 │  ├─ prohibited-practices.md    금지 사항
@@ -160,9 +167,11 @@ jbe-press-release-assistant/
 │  ├─ collect_corpus.py          게시판 수집 (기준 갱신용)
 │  ├─ collect_hwp.py             첨부 한글파일 수집 (기준 갱신용)
 │  ├─ analyze_corpus.py          분량 통계 산출 (기준 갱신용)
-│  ├─ build_skill.py             .skill 설치 파일 다시 만들기
+│  ├─ build_skill.py             설치용 ZIP 다시 만들기
+│  ├─ build_gpt_knowledge_pdf.py Custom GPT 지식 파일 PDF 만들기
 │  └─ README.md                  초보자용 실행 안내
 │
+├─ gpt-knowledge-pdf/         Custom GPT 에 올릴 지식 파일 10개 (PDF)
 ├─ data/                      분석 근거 (기준을 검증할 수 있게 공개)
 ├─ examples/                  입력·출력 예시
 └─ docs/                      설치·사용·배포 안내
@@ -270,7 +279,9 @@ python scripts/analyze_corpus.py --in data/corpus.csv --outdir data
 
 ## 버전
 
-현재 **v1.0.0** — [CHANGELOG.md](CHANGELOG.md)
+현재 **v1.1.0** (2026-08-30) — [CHANGELOG.md](CHANGELOG.md)
+
+설치해 둔 스킬이 몇 버전인지는 대화창에서 `/jbe-press-release 버전 알려줘` 로 확인합니다.
 
 기준 산출일: 2026-08-01
 다음 갱신 권장: 2027년 상반기
