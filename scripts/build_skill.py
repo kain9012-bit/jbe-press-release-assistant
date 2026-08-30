@@ -47,11 +47,13 @@ INCLUDE_FILES = [
     "scripts/validate_press_release.py",
     "scripts/make_hwpx.py",
     "scripts/hwp_text.py",
+    "scripts/check_public_language.py",
     "scripts/README.md",
 ]
 
 INCLUDE_DIRS = [
     ("references", None),                 # 전부
+    ("references/public-language", None),  # 공공언어 기준 원자료 3종
     ("templates", (".md", ".hwpx")),      # 확장자 제한
 ]
 
