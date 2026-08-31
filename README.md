@@ -279,7 +279,7 @@ python scripts/analyze_corpus.py --in data/corpus.csv --outdir data
 
 ## 버전
 
-현재 **v1.1.0** (2026-08-30) — [CHANGELOG.md](CHANGELOG.md)
+현재 **v1.2.0** (2026-08-31) — [CHANGELOG.md](CHANGELOG.md)
 
 설치해 둔 스킬이 몇 버전인지는 대화창에서 `/jbe-press-release 버전 알려줘` 로 확인합니다.
 
