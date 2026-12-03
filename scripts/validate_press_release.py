@@ -521,7 +521,7 @@ def check(doc: Dict[str, object], type_code: str) -> Report:
     quotes = [m.group(1) or m.group(2) for m in QUOTE_RE.finditer(body_text)]
     if not quotes:
         r.warn("인용문", "인용문이 없습니다. 실측 95.3%가 인용문을 씁니다. "
-                         "발언 자료가 없어도 [검토용] 표시를 달아 초안을 넣으세요.")
+                         "발언자를 모르면 [확인 필요]로 두고 문안은 넣으세요.")
     else:
         if body_plain and not QUOTE_RE.search(body_plain[-1]):
             r.warn("인용문 위치", "마지막 문단이 인용문이 아닙니다. 실측 86.5%가 인용문으로 끝맺습니다.")
@@ -620,13 +620,6 @@ def check(doc: Dict[str, object], type_code: str) -> Report:
                     dup.append("%d·%d번 문단이 매우 비슷합니다" % (i + 1, j + 1))
     if dup:
         r.warn("중복·유사 문단", " / ".join(dup[:5]))
-
-    # ── [검토용] 잔존 ──
-    n_draft = len(re.findall(r"\[검토용\]", full_text))
-    if n_draft:
-        r.warn("검토용 발언 초안",
-               "%d곳에 [검토용] 이 남아 있습니다. 발언자에게 확인한 뒤 "
-               "표시를 지우십시오. 확인 전에는 배포하면 안 됩니다." % n_draft)
 
     # ── 개인정보 ──
     hits = []

@@ -39,6 +39,7 @@ KNOWLEDGE = [
     "references/press-release-types.md",
     "references/title-and-lead-guide.md",
     "references/quotation-guide.md",
+    "references/web-search-policy.md",
     "references/public-language-guide.md",
     "references/notation-guide.md",
     "references/prohibited-practices.md",

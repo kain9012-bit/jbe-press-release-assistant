@@ -142,6 +142,7 @@ jbe-press-release-assistant/
 │  ├─ title-and-lead-guide.md    제목·부제·리드문
 │  ├─ quotation-guide.md         인용문 (사실 창작 방지)
 │  ├─ public-language-guide.md   공공언어 기준 (국립국어원 공문서등 평가)
+│  ├─ web-search-policy.md       웹 검색을 쓰는 범위
 │  ├─ notation-guide.md          기관명·날짜·숫자 표기
 │  ├─ style-guide.md             문체
 │  ├─ prohibited-practices.md    금지 사항
@@ -286,7 +287,7 @@ python scripts/analyze_corpus.py --in data/corpus.csv --outdir data
 
 ## 버전
 
-현재 **v1.5.0** (2026-12-03) — [CHANGELOG.md](CHANGELOG.md)
+현재 **v1.6.0** (2026-12-03) — [CHANGELOG.md](CHANGELOG.md)
 
 설치해 둔 스킬이 몇 버전인지는 대화창에서 `/jbe-press-release 버전 알려줘` 로 확인합니다.
 
