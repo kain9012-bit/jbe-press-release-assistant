@@ -187,6 +187,7 @@ jbe-press-release-assistant/
    ├─ chatgpt-usage.md            Custom GPT 사용법 (사용자용)
    ├─ custom-gpt-setup.md         Custom GPT 만들기 (관리자용)
    ├─ jbai-setup.md               전북AI 챗봇 만들기 (관리자용)
+   ├─ jbai-model-test.md          모델 고르는 시험지
    ├─ github-distribution.md      배포·갱신
    └─ data-hub-post.html          데이터 도구실 게시글 (HTML)
 ```
