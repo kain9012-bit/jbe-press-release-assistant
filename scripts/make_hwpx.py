@@ -304,7 +304,17 @@ def write_hwpx(template_path: str, out_path: str, data: Dict[str, object]) -> No
         infos = {i.filename: i for i in z.infolist()}
 
     xml = contents[SECTION].decode("utf-8")
-    contents[SECTION] = fill_section(xml, data).encode("utf-8")
+    xml = fill_section(xml, data)
+
+    # linesegarray 는 글자가 들어가기 전에 계산해 둔 줄 배치 정보다.
+    # 글자를 갈아 끼운 문단에 옛 배치가 남으면 글자가 겹쳐 찍힌다.
+    # 복제한 문단에서만 지우면 모자란다 — 문서 전체에서 지워야 한다.
+    # 지워도 한글이 파일을 열 때 다시 계산한다.
+    xml = re.sub(r"<hp:linesegarray>.*?</hp:linesegarray>", "", xml, flags=re.S)
+    xml = re.sub(r"<hp:linesegarray\s*/>", "", xml)
+    assert "linesegarray" not in xml, "linesegarray 가 남았습니다 — 글자가 겹칩니다"
+
+    contents[SECTION] = xml.encode("utf-8")
     if PREVIEW in contents:
         contents[PREVIEW] = build_preview(data).encode("utf-8")
 
