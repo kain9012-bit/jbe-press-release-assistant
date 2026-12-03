@@ -120,6 +120,7 @@ Skill 을 지원하지 않는 AI 를 쓴다면
 | 환경 | 지원 | 비고 |
 |---|---|---|
 | ChatGPT (Custom GPT) | ○ | 링크만 열면 됨 |
+| 전북AI 스튜디오 챗봇 | ○ | 기관 내부 플랫폼. 한글파일 직접 읽음 |
 | Claude (Skill) | ○ | 파일 생성·검수까지 |
 | Claude / ChatGPT / Gemini (프롬프트) | ○ | `prompts/` 참고 |
 | 파이썬 3.8 이상 | 선택 | 스크립트를 쓸 때만 |
@@ -171,9 +172,11 @@ jbe-press-release-assistant/
 │  ├─ build_skill.py             설치용 ZIP 다시 만들기
 │  ├─ build_gpt_knowledge_pdf.py Custom GPT 지식 파일 PDF 만들기
 │  ├─ extract_gpt_instructions.py .md 에서 붙여넣기용 .txt 뽑기
+│  ├─ build_jbai_chatbot.py      전북AI 챗봇용 프롬프트·지식파일 만들기
 │  └─ README.md                  초보자용 실행 안내
 │
 ├─ gpt-knowledge-pdf/         Custom GPT 에 올릴 지식 파일 10개 (PDF)
+├─ jbai-chatbot/              전북AI 챗봇에 올릴 프롬프트 + 지식 파일 12개 (txt)
 ├─ data/                      분석 근거 (기준을 검증할 수 있게 공개)
 ├─ examples/                  입력·출력 예시
 └─ docs/                      설치·사용·배포 안내
@@ -183,6 +186,7 @@ jbe-press-release-assistant/
    ├─ claude-usage.md             Skill 사용법
    ├─ chatgpt-usage.md            Custom GPT 사용법 (사용자용)
    ├─ custom-gpt-setup.md         Custom GPT 만들기 (관리자용)
+   ├─ jbai-setup.md               전북AI 챗봇 만들기 (관리자용)
    ├─ github-distribution.md      배포·갱신
    └─ data-hub-post.html          데이터 도구실 게시글 (HTML)
 ```
@@ -281,7 +285,7 @@ python scripts/analyze_corpus.py --in data/corpus.csv --outdir data
 
 ## 버전
 
-현재 **v1.3.0** (2026-12-03) — [CHANGELOG.md](CHANGELOG.md)
+현재 **v1.4.0** (2026-12-03) — [CHANGELOG.md](CHANGELOG.md)
 
 설치해 둔 스킬이 몇 버전인지는 대화창에서 `/jbe-press-release 버전 알려줘` 로 확인합니다.
 
