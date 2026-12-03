@@ -83,16 +83,34 @@ def boundary_ok(text: str, i: int, j: int) -> bool:
     return True
 
 
+def paired_spans(text: str):
+    """`인공지능(AI)` 처럼 이미 병기된 자리를 찾아 그 구간을 돌려준다.
+
+    병기는 올바른 표기다. 외국 문자 검사(scan_roman)가 이미 '그대로 두라' 고
+    판정한 자리를, 어려운 말 검사(scan_terms)가 다시 잡아 '고쳐야 한다' 고
+    세는 일이 있었다. 한 자리를 두 검사가 반대로 판정하면 안 된다."""
+    spans = []
+    for m in re.finditer(r"[가-힣]+\s?\(\s?([A-Za-z][A-Za-z0-9\-]{0,9})\s?\)", text):
+        spans.append((m.start(1), m.end(1)))
+    return spans
+
+
 def scan_terms(text: str, terms, appendix) -> List[dict]:
     """용어 목록·부록과 대조한다."""
     out = []
     seen = set()
+    paired = paired_spans(text)
 
     def add(word, alts, src, rank):
         if not word or len(word) < 2 or word in seen:
             return
         for m in re.finditer(re.escape(word), text):
-            if boundary_ok(text, m.start(), m.end()):
+            if not boundary_ok(text, m.start(), m.end()):
+                continue
+            # 이미 병기된 자리는 건너뛴다 — 외국 문자 검사가 '그대로 두라' 로 본 곳이다
+            if any(a <= m.start() and m.end() <= b for a, b in paired):
+                continue
+            if True:
                 seen.add(word)
                 out.append({
                     "w": word,
