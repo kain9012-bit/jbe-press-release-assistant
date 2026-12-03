@@ -2,6 +2,15 @@
 
 ChatGPT 의 **Configure → Instructions** 칸에 아래 코드블록 안의 내용만 붙여 넣습니다.
 
+> 복사하기 편한 판이 옆에 있습니다 — **`custom-gpt-instructions.txt`**
+> (같은 폴더, 코드블록 안쪽만 담긴 순수 텍스트). 메모장으로 열어 `Ctrl+A` → `Ctrl+C`.
+> 이 `.md` 를 고치면 아래 명령으로 `.txt` 도 다시 뽑습니다.
+>
+> ```
+> cd scripts
+> python extract_gpt_instructions.py
+> ```
+
 - Instructions 칸은 약 8,000자 제한이 있습니다. 아래 본문은 그 안에 들어갑니다.
 - **실측 분석 결과와 사례는 Instructions 에 넣지 않고 지식 파일로 올립니다.**
   Instructions 는 "어떻게 행동할 것인가", 지식 파일은 "무엇이 기준인가" 입니다.

@@ -156,6 +156,7 @@ jbe-press-release-assistant/
 ├─ prompts/                   AI 별 지침
 │  ├─ universal-prompt.txt       복사·붙여넣기용 (Skill 미지원 환경)
 │  ├─ custom-gpt-instructions.md Custom GPT 설정
+│  ├─ custom-gpt-instructions.txt  └ 붙여넣기용 (코드블록만 뽑은 것)
 │  ├─ claude-project-instructions.md
 │  ├─ chatgpt-project-instructions.md
 │  └─ gemini-gem-instructions.md
@@ -169,6 +170,7 @@ jbe-press-release-assistant/
 │  ├─ analyze_corpus.py          분량 통계 산출 (기준 갱신용)
 │  ├─ build_skill.py             설치용 ZIP 다시 만들기
 │  ├─ build_gpt_knowledge_pdf.py Custom GPT 지식 파일 PDF 만들기
+│  ├─ extract_gpt_instructions.py .md 에서 붙여넣기용 .txt 뽑기
 │  └─ README.md                  초보자용 실행 안내
 │
 ├─ gpt-knowledge-pdf/         Custom GPT 에 올릴 지식 파일 10개 (PDF)
