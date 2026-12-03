@@ -24,13 +24,17 @@ Custom GPT 와 전북AI 는 칸 이름만 다른 게 아니라 **할 수 있는 
 import io
 import os
 import re
+import shutil
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join(ROOT, "jbai-chatbot")
 
+# 지식 파일로 함께 올린다. 양식 파일은 코드 실행이 집어 쓸 수 있을 때만 쓸모가 있다.
+# (지식 파일이 '검색용 글자' 로만 들어가면 hwpx 는 못 쓴다 — 시험으로 확인할 것)
 KNOWLEDGE = [
+    "templates/jbe-press-release-form.hwpx",
     "references/length-standards.md",
     "references/press-release-types.md",
     "references/title-and-lead-guide.md",
@@ -52,6 +56,32 @@ REWRITE = [
     ("""> 개인이 만든 참고용 도구입니다. 기관의 공식 도구가 아니며,
 > 작성된 내용은 발행 전 담당자 검토가 필요합니다.""",
      """> 작성된 내용은 발행 전 담당자 검토가 필요합니다."""),
+
+    # 양식 파일을 지식 파일로 올려 두므로, 파일을 만들어 주는 것을 먼저 시도한다.
+    # ChatGPT 는 파일을 못 만들어 '칸별 텍스트' 가 유일한 출력이었다.
+    ("""## 출력 — 한글 양식에 그대로 붙여넣을 수 있게
+
+담당자는 이미 보도자료 hwp 양식을 갖고 있습니다.
+**양식의 칸별로 나누어, 복사해서 바로 붙여넣을 수 있는 형태로** 출력하십시오.
+
+아래 네 덩어리를 순서대로 코드블록에 담아 출력합니다.""",
+     """## 출력 — 양식이 적용된 한글파일을 먼저 시도합니다
+
+지식 파일에 공식 양식 `jbe-press-release-form.hwpx` 가 있습니다.
+**코드 실행으로 이 양식에 내용을 채워 `.hwpx` 파일로 만들어 주십시오.**
+
+- hwpx 는 ZIP 안에 XML 이 든 형식입니다. `Contents/section0.xml` 의
+  글자만 갈아 끼우고 서식(글꼴·표·여백)은 건드리지 마십시오.
+- 다시 묶을 때 `mimetype` 이 **첫 항목이자 무압축**이어야 합니다. 안 그러면 한글이 못 엽니다.
+- 파일명은 `배포일(YYMMDD)-제목.hwpx` 로 합니다. 예: `261203-전북교육청, ….hwpx`
+- 본문 문단 앞 `○` 와 배포일 요일은 직접 넣고 계산합니다.
+
+**양식 파일을 찾지 못하거나 파일 생성이 안 되면** 지어내지 말고 그 사실을 한 줄로 알린 뒤,
+아래 '칸별 텍스트' 로 출력하십시오.
+
+### 칸별 텍스트 (파일을 만들지 못했을 때)
+
+아래 네 덩어리를 순서대로 코드블록에 담아 출력합니다."""),
 
     # 한글 파일을 직접 읽으므로 되묻지 않는다
     ("""   파일이 첨부된 경우:
@@ -98,8 +128,8 @@ def main() -> int:
             print("  ✗ 원본 없음: %s" % path)
             continue
         base = os.path.basename(path)
-        io.open(os.path.join(OUT, base), "w", encoding="utf-8").write(
-            io.open(s, encoding="utf-8").read())
+        # hwpx 는 이진 파일이다. 글자로 읽으면 깨진다.
+        shutil.copy2(s, os.path.join(OUT, base))
         n += 1
 
     print("만들었습니다 → %s" % OUT)

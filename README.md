@@ -176,7 +176,7 @@ jbe-press-release-assistant/
 │  └─ README.md                  초보자용 실행 안내
 │
 ├─ gpt-knowledge-pdf/         Custom GPT 에 올릴 지식 파일 10개 (PDF)
-├─ jbai-chatbot/              전북AI 챗봇에 올릴 프롬프트 + 지식 파일 12개
+├─ jbai-chatbot/              전북AI 챗봇에 올릴 프롬프트 + 지식 파일 13개(양식 포함)
 ├─ data/                      분석 근거 (기준을 검증할 수 있게 공개)
 ├─ examples/                  입력·출력 예시
 └─ docs/                      설치·사용·배포 안내

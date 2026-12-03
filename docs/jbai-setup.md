@@ -107,21 +107,32 @@ python build_jbai_chatbot.py
 
 ## 3. 지식·연결 탭
 
-`jbai-chatbot/` 의 **`.md` 12개**를 올립니다. (`프롬프트.txt` 는 빼고)
+`jbai-chatbot/` 의 **13개**를 올립니다. (`프롬프트.txt` 는 빼고)
 
+`.md` 12개 + **공식 양식 `jbe-press-release-form.hwpx` 1개**입니다.
 **한 번에 10개까지**라 두 번에 나눠 올려야 합니다.
 
 ```
-1차  length-standards.md      press-release-types.md
+1차  jbe-press-release-form.hwpx   ★ 양식
+     length-standards.md      press-release-types.md
      title-and-lead-guide.md  quotation-guide.md
      public-language-guide.md notation-guide.md
      prohibited-practices.md  quality-checklist.md
-     style-guide.md           analysis-methodology.md
+     style-guide.md
 
-2차  standard-output.md       analysis-report.md
+2차  analysis-methodology.md  standard-output.md  analysis-report.md
 ```
 
-올린 뒤 **12개가 모두 보이는지** 확인하십시오.
+올린 뒤 **13개가 모두 보이는지** 확인하십시오.
+
+### ⚠ 양식 파일이 실제로 쓰이는지는 시험해 봐야 안다
+
+지식 파일이 **코드 실행이 집어 쓸 수 있는 실제 파일**로 올라가는지,
+아니면 **글자만 뽑아 검색용**으로 들어가는지 확인되지 않았습니다.
+후자라면 `.hwpx` 양식은 쓸모가 없습니다. (이진 파일이라 글자가 안 나옵니다)
+
+프롬프트는 **파일 만들기를 먼저 시도하고, 안 되면 칸별 텍스트로 떨어지도록** 써 뒀습니다.
+그래서 어느 쪽이든 결과는 나옵니다. 시험 5 에서 어느 쪽인지 확인하십시오.
 
 ---
 
@@ -160,6 +171,23 @@ AI 기반 교육 플랫폼 구축 사업을 시작합니다. 9월부터 정책�
 작성된 보도자료에 "좀 더 길게 써 주세요" 라고 합니다.
 
 - [ ] 내용을 지어내지 않고 **어떤 자료가 더 필요한지 되묻는가**
+
+### 시험 5 — 양식 파일로 받기 (전북AI 에만 있는 것)
+
+시험 3 의 결과에 이어서 보냅니다.
+
+```
+이걸 한글파일로 만들어 주세요
+```
+
+- [ ] `.hwpx` 파일을 만들어 준다
+- [ ] **내려받아 한글에서 열어 본다** — 제목 24pt·부제 14pt·본문 휴먼명조,
+      머리말 표와 담당부서 표가 그대로 있는가
+- [ ] 파일이 안 열리면 `mimetype` 이 첫 항목·무압축이 아닌 것입니다
+
+**안 되면 그대로 두십시오.** 칸별 텍스트로도 충분히 쓸 수 있습니다.
+양식 파일만 지식에서 빼면 됩니다. 프롬프트는 고치지 않아도 됩니다 —
+양식을 못 찾으면 알아서 칸별 텍스트로 떨어집니다.
 
 ---
 
