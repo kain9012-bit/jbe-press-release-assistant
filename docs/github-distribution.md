@@ -159,6 +159,26 @@ git archive --format=zip --prefix=jbe-press-release-assistant-v1.0.0/ \
 
 ---
 
+### ⚠ 수집이 0건으로 나오면 — 게시판 주소부터 의심한다
+
+**2026년 11월 게시판이 통합됐다.** `news.jbe.go.kr` 이 `www.jbe.go.kr/news` 로 옮겨졌다.
+옛 주소로 요청하면 404가 아니라 **본문 없는 대문 페이지(17,861자)** 가 돌아온다.
+오류가 아니라 '빈 목록'으로 보이므로 수집 결과만 0건이 된다.
+
+```
+cd scripts
+python collect_corpus.py --diagnose
+```
+
+`news_list` `dataSid` `view.jbe` 가 모두 ✗ 로 나오면 이 증상이다.
+브라우저로 보도자료 게시판을 열어 주소창의 실제 주소를 확인하고,
+`collect_corpus.py` 의 `BASE` 와 `CPATH` 를 고친다.
+
+```python
+BASE = "https://www.jbe.go.kr/news"
+CPATH = "/news"
+```
+
 ## 5. 기준 갱신 (연 1회 권장)
 
 보도자료가 쌓이면 기준도 달라집니다.

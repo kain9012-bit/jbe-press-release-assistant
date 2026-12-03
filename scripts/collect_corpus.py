@@ -54,7 +54,11 @@ from typing import Dict, Iterable, List, Optional
 # 설정
 # ─────────────────────────────────────────────────────────────
 
-BASE = "https://news.jbe.go.kr"
+# 2026-11 게시판 통합 — news.jbe.go.kr 가 www.jbe.go.kr/news 로 옮겨졌다.
+# 옛 주소로 요청하면 본문 없는 대문 페이지(17,861자)가 돌아온다. 오류가 아니라
+# 빈 목록으로 보이므로, 수집이 0건이면 먼저 --diagnose 로 이 증상인지 확인할 것.
+BASE = "https://www.jbe.go.kr/news"
+CPATH = "/news"
 BOARD_ID = "BBS_0000222"
 
 # 게시판 정식 진입 파라미터 (담당자 확인분)
@@ -63,7 +67,7 @@ CONTENTS_SID = "2105"
 
 ENTRY_URL = (
     BASE + "/board/list.jbe?boardId=" + BOARD_ID +
-    "&menuCd=" + MENU_CD + "&contentsSid=" + CONTENTS_SID + "&cpath="
+    "&menuCd=" + MENU_CD + "&contentsSid=" + CONTENTS_SID + "&cpath=" + CPATH
 )
 
 USER_AGENT = (
@@ -82,7 +86,7 @@ def list_url(page: int, rows: int) -> str:
         "boardId": BOARD_ID,
         "menuCd": MENU_CD,
         "contentsSid": CONTENTS_SID,
-        "cpath": "",
+        "cpath": CPATH,
         "listRow": str(rows),
         "listCel": "1",
         "paging": "ok",
@@ -97,7 +101,7 @@ def view_url(sid: str) -> str:
         "boardId": BOARD_ID,
         "menuCd": MENU_CD,
         "contentsSid": CONTENTS_SID,
-        "cpath": "",
+        "cpath": CPATH,
         "dataSid": str(sid),
     }
     return BASE + "/board/view.jbe?" + urllib.parse.urlencode(q)

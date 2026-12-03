@@ -77,7 +77,7 @@ def download_url(sid: str, file_sid: str) -> str:
         "boardId": cc.BOARD_ID,
         "menuCd": cc.MENU_CD,
         "contentsSid": cc.CONTENTS_SID,
-        "cpath": "",
+        "cpath": cc.CPATH,
         "dataSid": str(sid),
         "fileSid": str(file_sid),
     }

@@ -3,7 +3,7 @@
 """
 validate_press_release.py — 작성한 보도자료를 기계로 검수한다. (v1.0)
 
-전북교육청 보도자료 3,826건 전수 분석에서 나온 기준과 대조해
+전북교육청 보도자료 4,212건 전수 분석에서 나온 기준과 대조해
 사람 눈으로 놓치기 쉬운 것을 잡아낸다.
 
   · 분량 (제목·부제·본문·문단·문장)      · 날짜와 요일 불일치
@@ -52,6 +52,7 @@ from typing import Dict, List, Optional, Tuple
 # ─────────────────────────────────────────────────────────────
 
 # 유형: (한글명, 경고하한 P10, 목표하한 Q1, 목표상한 Q3, 경고상한 Tukey)
+# 2026-12-03 재산출 — 보도자료 4,212건 전수 (2022-07-01~2026-12-03)
 #
 #   목표 구간(Q1~Q3) = 작성할 때 노리는 범위. 실제 보도자료의 절반이 여기 속한다.
 #   경고 임계(P10~Tukey) = 검수에서 경고를 띄우는 선. 실제의 약 90%가 이 안에 든다.
@@ -59,19 +60,19 @@ from typing import Dict, List, Optional, Tuple
 #   두 값을 구분하는 이유: 목표 구간을 그대로 경고 임계로 쓰면
 #   정상적인 보도자료의 절반에 경고가 떠서, 담당자가 경고를 무시하게 된다.
 LENGTH_STANDARDS: Dict[str, Tuple[str, int, int, int, int]] = {
-    "event":     ("행사·연수 개최형",     497, 590,  820, 1180),
-    "policy":    ("정책·사업 발표형",     557, 640,  910, 1319),
-    "visit":     ("교육감 현장 행보형",   445, 550,  920, 1475),
-    "agreement": ("협약·간담회형",        504, 600,  860, 1240),
-    "recruit":   ("공모·모집형",          556, 640,  900, 1278),
-    "result":    ("성과·결과 발표형",     593, 670,  950, 1376),
-    "personnel": ("인사·조직 발표형",     432, 540,  760, 1102),
-    "award":     ("수상·선정·평가결과형", 547, 650,  860, 1183),
-    "notice":    ("공고·안내형",          553, 670,  930, 1324),
-    "campaign":  ("캠페인·홍보형",        576, 640,  890, 1253),
-    "donation":  ("기증·나눔형",          393, 460,  660,  956),
-    "plan":      ("기획·종합정책형",      728, 830, 1330, 2070),
-    "all":       ("전체 기준",            511, 610,  870, 1260),
+    "event":     ("행사·연수 개최형",    504, 595, 846, 1223),
+    "policy":    ("정책·사업 발표형",    562, 654, 941, 1372),
+    "visit":     ("교육감 현장 행보형",   461, 576, 924, 1446),
+    "agreement": ("협약·간담회형",      510, 605, 891, 1320),
+    "recruit":   ("공모·모집형",       561, 648, 922, 1333),
+    "result":    ("성과·결과 발표형",    597, 674, 966, 1405),
+    "personnel": ("인사·조직 발표형",    431, 539, 766, 1105),
+    "award":     ("수상·선정·평가결과형",  550, 654, 902, 1273),
+    "notice":    ("공고·안내형",       555, 672, 938, 1336),
+    "campaign":  ("캠페인·홍보형",      580, 651, 939, 1371),
+    "donation":  ("기증·나눔형",       407, 468, 690, 1024),
+    "plan":      ("기획·종합정책형",     740, 852, 1336, 2061),
+    "all":       ("전체 기준",        518, 618, 898, 1318),
 }
 
 # (목표 Q1~Q3, 경고 P10~P90, 오류 임계)  ← 위 설명과 같은 원칙
@@ -83,18 +84,19 @@ SUB_MIN, SUB_MAX = 38, 43              # 목표 (새 서식)
 SUB_WARN_LO, SUB_WARN_HI = 31, 45      # P5~P95
 SUB_HARD_MIN, SUB_HARD_MAX = 20, 60    # 이 밖은 오류
 
-LEAD_MIN, LEAD_MAX = 55, 87            # 목표
-LEAD_WARN_LO, LEAD_WARN_HI = 37, 111   # P5~P95
+LEAD_MIN, LEAD_MAX = 56, 88            # 목표
+LEAD_WARN_LO, LEAD_WARN_HI = 37, 114   # P5~P95
 
 PARA_MIN, PARA_MAX = 6, 9              # 목표
 PARA_WARN_LO, PARA_WARN_HI = 5, 12     # P5~P95
 
-QUOTE_MIN, QUOTE_MAX = 59, 83          # 목표
+QUOTE_MIN, QUOTE_MAX = 62, 84          # 목표
 QUOTE_WARN_LO, QUOTE_WARN_HI = 49, 104 # P5~P95
 
 WEEKDAYS = "월화수목금토일"
 
-# 4년 3,826건에서 단 한 번도 쓰이지 않은 표현 → 오류
+# 4,212건에서 단 한 번도 쓰이지 않은 표현 → 오류
+# (옛 기관명만 예외 — 2024년 1월 폐기 전 자료에 1,208건 남아 있다)
 BANNED = [
     ("귀추가 주목", r"귀추가\s*주목"),
     ("~에 다름 아니다", r"에\s*다름\s*아니"),
@@ -488,7 +490,7 @@ def check(doc: Dict[str, object], type_code: str) -> Report:
                  if len([s for s in SENT_END.split(p) if s.strip()]) > 1]
         if multi:
             r.err("한 문단 한 문장", "%s번 문단에 문장이 2개 이상입니다. "
-                                     "실측 91.0%%가 한 문단 한 문장입니다."
+                                     "실측 90.8%%가 한 문단 한 문장입니다."
                   % ", ".join(map(str, multi)))
         else:
             r.ok("한 문단 한 문장", "모든 문단이 한 문장입니다")
@@ -511,14 +513,14 @@ def check(doc: Dict[str, object], type_code: str) -> Report:
         if not lead.startswith(ORG_FULL):
             if re.match(r"^(전북교육청|도교육청)", lead):
                 r.err("리드문 시작", "약칭으로 시작합니다. 첫 등장은 ‘%s’ 여야 합니다. "
-                                     "(3,826건 중 약칭 시작은 4건뿐)" % ORG_FULL)
+                                     "(4,212건 중 약칭 시작은 4건뿐)" % ORG_FULL)
             else:
                 r.warn("리드문 시작", "기관 정식명칭으로 시작하지 않습니다. (실측 78.9%가 정식명칭)")
 
     # ── 인용문 ──
     quotes = [m.group(1) or m.group(2) for m in QUOTE_RE.finditer(body_text)]
     if not quotes:
-        r.warn("인용문", "인용문이 없습니다. 실측 95.1%가 인용문을 씁니다. "
+        r.warn("인용문", "인용문이 없습니다. 실측 95.3%가 인용문을 씁니다. "
                          "발언 자료가 없으면 지어내지 말고 [검토용 발언 초안]으로 분리하세요.")
     else:
         if body_plain and not QUOTE_RE.search(body_plain[-1]):
@@ -563,7 +565,7 @@ def check(doc: Dict[str, object], type_code: str) -> Report:
     # ── 금지·주의 표현 ──
     found_ban = [n for n, p in BANNED if re.search(p, full_text)]
     if found_ban:
-        r.err("금지 표현", "%s — 4년 3,826건에서 0회이거나 폐기된 표기입니다."
+        r.err("금지 표현", "%s — 4,212건에서 0회이거나 폐기된 표기입니다."
               % ", ".join(found_ban))
     else:
         r.ok("금지 표현", "없음")
