@@ -84,23 +84,19 @@ python build_jbai_chatbot.py
 
 ## 3. 지식·연결 탭
 
-`jbai-chatbot/` 의 **`.txt` 12개**를 올립니다. (프롬프트.txt 는 빼고)
+`jbai-chatbot/` 의 **`.md` 12개**를 올립니다. (`프롬프트.txt` 는 빼고)
 
 **한 번에 10개까지**라 두 번에 나눠 올려야 합니다.
 
 ```
-1차  length-standards.txt      press-release-types.txt
-     title-and-lead-guide.txt  quotation-guide.txt
-     public-language-guide.txt notation-guide.txt
-     prohibited-practices.txt  quality-checklist.txt
-     style-guide.txt           analysis-methodology.txt
+1차  length-standards.md      press-release-types.md
+     title-and-lead-guide.md  quotation-guide.md
+     public-language-guide.md notation-guide.md
+     prohibited-practices.md  quality-checklist.md
+     style-guide.md           analysis-methodology.md
 
-2차  standard-output.txt       analysis-report.txt
+2차  standard-output.md       analysis-report.md
 ```
-
-> **왜 `.txt` 인가** — 지원 목록에 `.md` 가 명시돼 있지 않습니다.
-> 내용은 저장소의 `.md` 와 같고 확장자만 다릅니다.
-> 프롬프트도 확장자를 떼고 부르도록 만들어 뒀습니다(`length-standards` 처럼).
 
 올린 뒤 **12개가 모두 보이는지** 확인하십시오.
 
@@ -148,22 +144,21 @@ AI 기반 교육 플랫폼 구축 사업을 시작합니다. 9월부터 정책�
 
 처음에는 **비공개**로 두고 본인이 시험한 뒤 공개하십시오.
 
-### ⚠ 면책 문구를 확인하십시오
+### 면책 문구
 
-프롬프트에는 첫 응답에 아래를 붙이도록 되어 있습니다.
+전북AI 는 기관이 운영하는 플랫폼이므로 **"개인이 만든 / 공식 도구가 아니며" 는 뺐습니다.**
+첫 응답에는 아래 한 줄만 붙습니다.
 
 ```
-개인이 만든 참고용 도구입니다. 기관의 공식 도구가 아니며,
 작성된 내용은 발행 전 담당자 검토가 필요합니다.
 ```
 
-**전북AI 는 기관이 운영하는 플랫폼입니다.** 여기에 올린 챗봇을 여전히
-"개인이 만든 비공식 도구" 라고 할지, 아니면 다르게 적을지는 **담당 부서와 정하십시오.**
-Custom GPT(개인 계정)와 전북AI(기관 플랫폼)는 성격이 다릅니다.
+> Custom GPT(개인 계정)에는 기관명이 들어간 개인 GPT 라서 비공식 문구를 **그대로 둡니다.**
+> 두 쪽 문구가 다른 것은 의도한 것입니다.
 
-바꿀 경우 `prompts/custom-gpt-instructions.md` 가 아니라
-`scripts/build_jbai_chatbot.py` 의 `REWRITE` 에 문구를 추가하십시오.
-그래야 Custom GPT 쪽 문구는 그대로 두고 전북AI 쪽만 바뀝니다.
+문구를 더 고치려면 `prompts/custom-gpt-instructions.md` 가 아니라
+`scripts/build_jbai_chatbot.py` 의 `REWRITE` 를 고치십시오.
+그래야 Custom GPT 쪽은 그대로 두고 전북AI 쪽만 바뀝니다.
 
 ---
 

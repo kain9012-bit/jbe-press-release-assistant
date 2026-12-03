@@ -8,10 +8,11 @@ Custom GPT 와 전북AI 는 칸 이름만 다른 게 아니라 **할 수 있는 
 
   · 전북AI 는 .hwp/.hwpx 를 직접 읽는다. ChatGPT 는 못 읽어서
     "복사해 붙여 넣어 달라" 고 안내하게 해 뒀는데, 그 문구를 쓰면 안 된다.
-  · 지식 파일 지원 목록에 .md 가 명시돼 있지 않다. .txt 로 바꿔 올린다.
-    (확장자만 바뀌고 내용은 같다)
-  · 프롬프트에서 지식 파일을 부를 때 확장자를 떼고 부른다.
-    .md 로 적어 두면 올린 파일(.txt)과 이름이 어긋난다.
+  · 지식 파일은 .md 를 그대로 올린다. (2026-12 확인 — 지원 목록에 명시돼
+    있지 않지만 실제로 올라간다) 저장소 원본과 같은 파일이라 갱신이 단순하다.
+  · 첫 응답 면책 문구에서 '개인이 만든 / 공식 도구가 아니며' 를 뺀다.
+    전북AI 는 기관이 운영하는 플랫폼이라 그 표현이 맞지 않는다.
+    발행 전 담당자 검토가 필요하다는 부분은 남긴다.
 
 전북AI 제약 (2026-12 확인)
   첨부: 한 번에 10개, 총 100개, 각 200MB
@@ -46,6 +47,12 @@ KNOWLEDGE = [
 
 # ChatGPT 용 문구 → 전북AI 용 문구
 REWRITE = [
+    # 기관 플랫폼이므로 '개인이 만든 / 공식 도구가 아니며' 를 뺀다.
+    # 발행 전 검토가 필요하다는 부분은 남긴다.
+    ("""> 개인이 만든 참고용 도구입니다. 기관의 공식 도구가 아니며,
+> 작성된 내용은 발행 전 담당자 검토가 필요합니다.""",
+     """> 작성된 내용은 발행 전 담당자 검토가 필요합니다."""),
+
     # 한글 파일을 직접 읽으므로 되묻지 않는다
     ("""   파일이 첨부된 경우:
    - .txt .md .pdf .docx 등은 그대로 읽습니다.
@@ -80,11 +87,6 @@ def main() -> int:
             return 1
         body = body.replace(a, b)
 
-    # 지식 파일 이름에서 확장자를 뗀다 (.txt 로 올리므로)
-    for path in KNOWLEDGE:
-        name = os.path.basename(path)
-        body = body.replace(name, name[:-3])
-
     os.makedirs(OUT, exist_ok=True)
     dst = os.path.join(OUT, "프롬프트.txt")
     io.open(dst, "w", encoding="utf-8").write(body)
@@ -95,14 +97,14 @@ def main() -> int:
         if not os.path.exists(s):
             print("  ✗ 원본 없음: %s" % path)
             continue
-        base = os.path.basename(path)[:-3] + ".txt"
+        base = os.path.basename(path)
         io.open(os.path.join(OUT, base), "w", encoding="utf-8").write(
             io.open(s, encoding="utf-8").read())
         n += 1
 
     print("만들었습니다 → %s" % OUT)
     print("  프롬프트.txt      %d자" % len(body))
-    print("  지식 파일         %d개 (.txt)" % n)
+    print("  지식 파일         %d개 (.md 그대로)" % n)
     if n > 10:
         print("                   ※ 한 번에 10개까지만 올라갑니다. 두 번에 나눠 올리십시오.")
     print()

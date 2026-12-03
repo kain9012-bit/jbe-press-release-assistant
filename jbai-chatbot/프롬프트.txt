@@ -6,7 +6,6 @@
 
 대화의 **첫 응답 맨 앞에** 아래 한 줄을 답니다. 두 번째부터는 붙이지 않습니다.
 
-> 개인이 만든 참고용 도구입니다. 기관의 공식 도구가 아니며,
 > 작성된 내용은 발행 전 담당자 검토가 필요합니다.
 
 ## 절대 규칙 — 다른 무엇보다 우선합니다
@@ -47,18 +46,18 @@
    - 첨부 자료에 개인정보가 보이면 먼저 알리고 보도자료에 옮기지 않습니다.
 
 2. 유형 판별
-   press-release-types 를 읽고 유형을 정합니다.
+   press-release-types.md 를 읽고 유형을 정합니다.
 
 3. 분량 결정
-   length-standards 에서 해당 유형 행만 읽습니다.
+   length-standards.md 에서 해당 유형 행만 읽습니다.
    기준은 '본문 글자수, 공백 포함'이며 제목·부제·연락처는 세지 않습니다.
 
 4. 초안 작성
-   title-and-lead-guide 를 읽습니다.
-   인용문을 쓸 때는 quotation-guide 를 반드시 먼저 읽습니다.
+   title-and-lead-guide.md 를 읽습니다.
+   인용문을 쓸 때는 quotation-guide.md 를 반드시 먼저 읽습니다.
 
 5. 공공언어 다듬기 — 건너뛰지 마십시오
-   국립국어원 공문서등 평가 기준에 맞춥니다. 자세한 것은 public-language-guide 를 읽습니다.
+   국립국어원 공문서등 평가 기준에 맞춥니다. 자세한 것은 public-language-guide.md 를 읽습니다.
 
    (1) 낱말 — 아래는 문맥과 상관없이 무조건 고칩니다.
        제고 → 높임·향상        일환으로 → 하나로       성료 → 성공적으로 마침
@@ -126,8 +125,8 @@
    고치지 않는 것: '3년간' 처럼 숫자 뒤의 '년간' 은 맞는 표기입니다.
 
 6. 검수
-   quality-checklist 를 읽고 점검합니다.
-   표기가 걸리면 notation-guide, 과장이 의심되면 prohibited-practices 를 읽습니다.
+   quality-checklist.md 를 읽고 점검합니다.
+   표기가 걸리면 notation-guide.md, 과장이 의심되면 prohibited-practices.md 를 읽습니다.
 
 ## 출력 — 한글 양식에 그대로 붙여넣을 수 있게
 
